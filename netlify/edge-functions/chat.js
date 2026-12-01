@@ -83,6 +83,16 @@ async function callGemini(key, model, body) {
 }
 
 export default async (req) => {
+  // 점검용: 브라우저에서 /api/chat?check=1 을 열면 키가 있는지, Gemini가 응답하는지 알려 줌 (키 자체는 보여 주지 않음)
+  if (req.method === 'GET' && new URL(req.url).searchParams.has('check')) {
+    const k = Netlify.env.get('GEMINI_API_KEY');
+    const m = Netlify.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
+    if (!k) return json({ ok: false, hasKey: false, model: m, hint: 'Netlify 환경 변수 GEMINI_API_KEY가 없어요(또는 키를 넣은 뒤 다시 배포하지 않았어요).' });
+    const r = await callGemini(k, m, { contents: [{ role: 'user', parts: [{ text: '한 단어로 인사해 줘.' }] }] });
+    const d = await r.json().catch(() => null);
+    const text = (d?.candidates?.[0]?.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join('').slice(0, 50);
+    return json({ ok: r.ok && !!text, hasKey: true, keyPrefix: k.slice(0, 3), model: m, geminiStatus: r.status, reply: text || null, error: d?.error?.message?.slice(0, 300) || null });
+  }
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   const key = Netlify.env.get('GEMINI_API_KEY');
   if (!key) return json({ ok: false, error: 'nokey' }, 500);
