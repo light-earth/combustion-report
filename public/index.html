@@ -409,6 +409,127 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
 .board-foot { margin-top: 2.5rem; text-align: right; }
 .board-foot .btn { color: var(--muted); font-size: 14px; }
 
+/* AI 탐구 도우미 */
+.aichat { background: #f4f8fb; border: 2px solid #cfe1ea; border-radius: 16px; padding: .9rem; }
+.aichat > .label { font-size: 19px; font-weight: 800; }
+.aichat-note { margin: 0; font-size: 14px; color: var(--ink-2); }
+.chat-log { display: grid; gap: .6rem; max-height: 420px; overflow-y: auto; padding: .3rem .1rem; }
+.msg { max-width: 85%; border-radius: 14px; padding: .55rem .8rem; }
+.msg p { margin: 0; font-size: 17px; line-height: 1.55; }
+.msg .who { display: block; font-size: 12px; font-weight: 800; margin-bottom: .1rem; }
+.msg-ai { justify-self: start; background: #fff; border: 1px solid #d6e3ea; }
+.msg-ai .who { color: var(--accent); }
+.msg-user { justify-self: end; background: var(--accent); color: #fff; }
+.msg-user .who { color: #d8eef0; }
+.thinking p { color: var(--muted); }
+.dots { display: inline-block; animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.chat-form { display: flex; gap: .5rem; align-items: stretch; }
+.chat-input { flex: 1; min-height: 56px; }
+.chat-send { min-width: 88px; }
+.chat-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+.chat-err { margin: 0; color: var(--err); font-size: 15px; }
+
+/* 모둠·번호·이름 */
+.who-row { align-items: center; }
+.who-field { display: inline-flex; align-items: center; gap: .4rem; font-size: 22px; font-weight: 800; }
+.who-field .input { width: 110px; text-align: center; }
+.who-name { display: grid; gap: .3rem; margin-top: .9rem; font-weight: 700; max-width: 320px; }
+.ask-go { margin-top: 1rem; }
+.me-label { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: .15rem .7rem; text-decoration: none; white-space: nowrap; }
+/* 마지막 수정자 */
+.q-head { flex-wrap: wrap; }
+.q-by { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+.q-sum-by { font-size: 12px; color: var(--muted); }
+.doc-people { margin: -.6rem 0 1.2rem; font-size: 15px; color: var(--ink-2); }
+.doc-by { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: .6rem; }
+.modal.present .doc-by { font-size: 17px; }
+/* 처음 분석문 잠금 */
+.field.locked .input { background: #f1efe9; color: var(--ink-2); }
+.lock-note { margin: 0; font-size: 14px; color: var(--accent); }
+/* 선생님용 보기 */
+.teacher { margin-top: 1.5rem; display: grid; gap: .6rem; }
+.teacher details { border: 1px dashed #c9c2b6; border-radius: 12px; padding: .6rem .9rem; background: #faf8f4; }
+.teacher summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .7rem; }
+@media (max-width: 600px) { .cmp { grid-template-columns: 1fr; } }
+.cmp > div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; }
+.cmp-h { font-weight: 700; margin: 0 0 .3rem; font-size: 15px; }
+.cmp p { margin: 0; }
+.teacher-log { max-height: 360px; margin-top: .6rem; }
+@media print { .teacher { display: none; } }
+
+/* 항목 바로 가기 */
+.jump { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 0 0 1rem; }
+.jump-label { font-size: 14px; font-weight: 700; color: var(--ink-2); margin-right: .2rem; }
+.jump-btn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: .3rem .75rem; min-height: 38px; cursor: pointer; color: var(--ink); }
+.jump-btn b { color: var(--accent); margin-right: .15rem; }
+.jump-btn.done { background: var(--ok-soft); border-color: #bfe0cb; }
+.jump-btn.done::after { content: " ✓"; color: var(--ok); }
+
+/* 모둠 이름 입력 */
+.who-field .group-in { width: 150px; }
+.who-hint { margin: -.4rem 0 .6rem; }
+/* 그래프 사진 설명 */
+.thumb { display: grid; }
+.cap-in { border-radius: 0; border-width: 0; border-top: 1px solid var(--line); font-size: 15px; min-height: 44px; padding: .4rem .6rem; }
+.cap-in:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.doc figcaption b { color: var(--ink); }
+
+/* 발표 슬라이드 */
+.slides { position: fixed; inset: 0; z-index: 70; background: #111417; display: grid; grid-template-rows: 1fr 56px; place-items: center; }
+.sl-stage { display: grid; place-items: center; width: 100%; height: 100%; }
+.slide { background: #fff; color: #1d2025; box-shadow: 0 10px 40px rgba(0,0,0,.4); position: relative; overflow: hidden; }
+.slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .6%; background: var(--flame); }
+.sl-in { position: absolute; inset: 5% 5.5% 5% 6%; overflow: hidden; line-height: 1.45; display: flex; flex-direction: column; }
+.sl-in h2 { font-size: 1.05em; color: var(--accent); margin: .7em 0 .25em; display: flex; align-items: baseline; gap: .5em; flex-wrap: wrap; }
+.sl-in p { margin: 0 0 .25em; }
+.sl-by { font-size: .62em; color: var(--muted); font-weight: 600; }
+.sl-big { font-size: 2em; line-height: 1.2; margin: 0 0 .15em; padding-bottom: .3em; border-bottom: .08em solid #1d2025; }
+.sl-meta { color: #a4501f; font-weight: 800; margin: .3em 0 .2em; }
+.sl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4%; flex: 1; min-height: 0; }
+.sl-cols > div > h2:first-child { margin-top: .4em; }
+.sl-in .steps { gap: .15em; }
+.sl-head { display: flex; align-items: baseline; gap: .6em; flex-wrap: wrap; padding-bottom: .35em; border-bottom: .06em solid var(--line); margin-bottom: .5em; }
+.sl-group { font-size: .7em; font-weight: 800; color: #a4501f; background: var(--flame-soft); padding: .1em .55em; border-radius: 99px; }
+.sl-title { font-size: .8em; color: var(--ink-2); font-weight: 600; }
+.sl-sub { margin-left: auto; font-size: 1.35em; font-weight: 800; color: var(--accent); }
+.sl-res { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3%; flex: 1; min-height: 0; }
+.sl-figs { display: grid; grid-auto-rows: minmax(0, 1fr); gap: .5em; min-height: 0; }
+.sl-figs figure { margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.sl-figs img { width: 100%; height: 100%; object-fit: contain; border: 1px solid var(--line); border-radius: .3em; background: #fff; cursor: zoom-in; min-height: 0; }
+.sl-figs figcaption { font-size: .62em; text-align: center; color: var(--ink-2); margin-top: .15em; }
+.sl-figs .nofig { min-height: 4em; font-size: .6em; }
+.sl-tab { min-height: 0; overflow: hidden; }
+.sl-tab .rtable { min-width: 0; font-size: .72em; }
+.sl-tab .rtable .small { font-size: .78em; }
+.sl-tab .delta-note { font-size: .5em; }
+.sl-tab .table-scroll { overflow: visible; }
+.sl-verdict { font-size: 1.35em; margin: .2em 0 .3em !important; }
+.sl-verdict b { color: #fff; background: var(--flame); padding: .05em .45em; border-radius: .3em; }
+.sl-bar { display: flex; align-items: center; gap: .8rem; color: #eee; }
+.sl-btn { font: inherit; font-size: 16px; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; min-height: 42px; min-width: 52px; padding: 0 .9rem; cursor: pointer; }
+.sl-btn:hover { background: rgba(255,255,255,.22); }
+.sl-page { min-width: 4.5em; text-align: center; font-weight: 700; }
+.sl-close { margin-left: 1rem; }
+
+/* 슬라이드 (내용에 따라 장 수가 바뀜) */
+.sl-in { display: flex; flex-direction: column; }
+.sl-body { flex: 1; min-height: 0; }
+.sl-block { break-inside: avoid; }
+.sl-step { display: flex; gap: .45em; margin: 0 0 .2em; }
+.sl-figs { display: grid; gap: 3%; }
+.sl-figs.n2 { grid-template-columns: 1fr 1fr; }
+.sl-figs.n1 { grid-template-columns: minmax(0, 70%); justify-content: center; }
+.sl-figs figure { height: 100%; }
+.sl-figs figcaption { font-size: .75em; }
+.sl-table .rtable { width: 100%; font-size: .78em; min-width: 0; }
+.sl-table .rtable th, .sl-table .rtable td { padding: .35em .55em; }
+.sl-table .rtable .small { font-size: .8em; white-space: nowrap; }
+.sl-table .delta-note { font-size: .55em; }
+.sl-table .table-scroll { overflow: visible; }
+.doc-figs:empty { display: none; }
+
 @media print {
   body { background: #fff; }
   body > *:not(#modal) { display: none !important; }
@@ -428,6 +549,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
       <span>연소 탐구 보고서</span>
     </a>
     <span id="class-label" class="class-label" hidden></span>
+    <a id="me-label" class="me-label" href="#/" title="모둠·번호 바꾸기" hidden></a>
     <div class="topbar-right">
       <span id="save-status" class="save-status" role="status" aria-live="polite" hidden></span>
       <a id="nav-board" class="btn btn-ghost btn-sm" href="#/board">대시보드</a>
@@ -507,9 +629,9 @@ const QUESTIONS = [
   {
     id: 'materials',
     title: '준비물',
-    lead: '사용한 준비물을 눌러서 골라요. 더 쓴 것이 있으면 아래에 적어요.',
+    lead: '사용한 준비물을 눌러서 골라요. 더 쓴 것이 있으면 아래에 적어요. <span class="muted">(안 써도 다음으로 넘어갈 수 있어요)</span>',
     fields: [
-      { key: 'items', type: 'multi', label: '준비물', options: MATERIAL_OPTIONS, defaults: MATERIAL_OPTIONS },
+      { key: 'items', type: 'multi', label: '준비물', options: MATERIAL_OPTIONS },
       { key: 'extra', type: 'text', label: '그 밖의 준비물', placeholder: '예: 초시계, 30cm 자' },
     ],
   },
@@ -536,10 +658,14 @@ const QUESTIONS = [
   {
     id: 'concl',
     title: '탐구 결론',
-    lead: '가설이 맞았는지 정하고, <b>숫자를 근거로</b> 알게 된 점을 써요.',
+    lead: '① 먼저 우리 모둠의 <b>처음 분석문</b>을 써요. ② <b>AI 탐구 도우미</b>에게 질문하며 그래프를 다시 해석해요. ③ 대화한 뒤 <b>숫자를 근거로</b> 분석문을 고쳐 써요.',
     fields: [
+      { key: 'first', type: 'textarea', label: '처음 분석문 (AI와 대화하기 전에 써요)', required: true, rows: 3, exampleFn: learnedExample,
+        lockIf: (a) => !!a.firstLockedAt, lockNote: '🔒 AI에게 질문을 시작해서 처음 분석문은 이대로 저장되었어요. 고칠 내용은 아래 ‘AI와 대화한 뒤 고친 분석문’에 써요.' },
+      { key: 'chat', type: 'aichat', label: 'AI 탐구 도우미와 그래프 해석하기' },
+      { key: 'aiSummary', type: 'textarea', label: 'AI와 대화하며 알게 된 점', rows: 2, noExample: true },
       { key: 'match', type: 'choice', label: '우리 모둠의 가설은…', options: ['맞았다', '일부만 맞았다', '맞지 않았다'], required: true },
-      { key: 'learned', type: 'textarea', label: '근거와 알게 된 점', required: true, rows: 3, exampleFn: learnedExample },
+      { key: 'learned', type: 'textarea', label: 'AI와 대화한 뒤 고친 분석문 (보고서에 들어가요)', required: true, rows: 3, exampleFn: learnedExample },
       { type: 'guide', tone: 'tip', text: '그래프에서 <b>직접 본 사실</b>(“95초 후에 꺼졌다”)과 그 사실로 <b>생각한 것</b>(“~에 영향을 주었을 가능성이 있다”)을 구분해서 써요.' },
       { key: 'more', type: 'textarea', label: '더 알아봐야 할 점', rows: 2,
         placeholder: '예: 촛불이나 바이오챔버 내부의 온도가 달라진 영향일 수도 있으므로 정확한 원인을 알아보려면 추가 실험이 필요하다.' },
@@ -653,40 +779,33 @@ function summaryLine(q, ans = {}) {
   }
 }
 
-// ── 저장소: 작성 중에는 이 기기에 자동 저장, 완료하면 서버(Netlify)에 올려 모두가 함께 봄 ──
+// ── 저장소: 같은 모둠은 하나의 보고서를 함께 씀. 항목(질문)마다 서버에 따로 저장 ──
+// 이 기기에도 복사본을 두어 인터넷이 잠깐 끊겨도 이어 쓸 수 있게 합니다.
 const API = '/api/reports';
 
 function imgSrc(x) {
   if (typeof x !== 'string') return '';
-  if (x.startsWith('img:')) return `/api/image?key=${encodeURIComponent(x.slice(4))}`;
+  if (x.startsWith('img:')) return window.__imgResolve?.(x.slice(4)) || `/api/image?key=${encodeURIComponent(x.slice(4))}`;
   return x;
 }
 
-function createSyncStore() {
-  const KEY = 'cr.reports.v2';
+function createGroupStore(classCode) {
+  const KEY = `cr.reports.v3.${classCode}`;
   const UP = 'cr.uploads.v1';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
-  const write = (all) => localStorage.setItem(KEY, JSON.stringify(all));
+  const write = (all) => { try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { console.warn('기기 저장 공간 부족', e); } };
   const upRead = () => { try { return JSON.parse(localStorage.getItem(UP) || '{}'); } catch { return {}; } };
   const upWrite = (m) => { try { localStorage.setItem(UP, JSON.stringify(m)); } catch { /* 공간 부족 */ } };
-  function applyPatch(obj, patch) {
-    for (const [path, val] of Object.entries(patch)) {
-      const parts = path.split('.');
-      let o = obj;
-      for (let i = 0; i < parts.length - 1; i++) {
-        o[parts[i]] = o[parts[i]] && typeof o[parts[i]] === 'object' ? o[parts[i]] : {};
-        o = o[parts[i]];
-      }
-      o[parts[parts.length - 1]] = JSON.parse(JSON.stringify(val ?? null));
-    }
-  }
+  const clone = (x) => JSON.parse(JSON.stringify(x ?? null));
+  const groupOf = (id) => (typeof id === 'string' && id.startsWith('g') ? decodeURIComponent(id.slice(1)) : '');
+
   function hash(s) {
     let h = 2166136261;
     for (let i = 0; i < s.length; i += 7) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return `${(h >>> 0).toString(36)}_${s.length}`;
   }
   async function post(body) {
-    const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ classCode, ...body }) });
     let data = null;
     try { data = await res.json(); } catch { /* 응답 없음 */ }
     if (!res.ok || !data?.ok) {
@@ -696,84 +815,148 @@ function createSyncStore() {
     }
     return data;
   }
-  // 사진(data:...)을 서버에 올리고 'img:열쇠'로 바꿉니다. 같은 사진은 다시 올리지 않습니다.
-  async function uploadGraphs(list) {
-    const map = upRead();
-    const out = [];
-    for (const g of list || []) {
-      if (typeof g === 'string' && g.startsWith('data:')) {
-        const h = hash(g);
-        if (!map[h]) { map[h] = (await post({ action: 'upload', data: g })).key; upWrite(map); }
-        out.push(`img:${map[h]}`);
-      } else out.push(g);
-    }
-    return out;
+  async function get(params) {
+    const q = new URLSearchParams({ classCode, ...params, t: Date.now() });
+    const res = await fetch(`${API}?${q}`, { cache: 'no-store' });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    return data;
   }
-  async function toServer(id, r) {
-    const answers = JSON.parse(JSON.stringify(r.answers || {}));
-    const res = answers.result || {};
-    for (const k of ['base', 'new']) if (res[k]?.graphs) res[k].graphs = await uploadGraphs(res[k].graphs);
-    return { id, classCode: r.classCode, groupName: r.groupName, groupSort: r.groupSort, topic: r.topic, hypothesis: r.hypothesis, answers };
+  // 그래프 사진(data:...)을 서버에 올리고, 그 자리를 'img:열쇠'로 바꿉니다(배열을 직접 고침).
+  async function uploadGraphsInPlace(list) {
+    if (!Array.isArray(list)) return;
+    const map = upRead();
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      if (typeof g !== 'string' || !g.startsWith('data:')) continue;
+      const h = hash(g);
+      if (!map[h]) { map[h] = (await post({ action: 'upload', data: g })).key; upWrite(map); }
+      if (list[i] === g) list[i] = `img:${map[h]}`;
+    }
+  }
+  function blank(g) {
+    return { id: `g${encodeURIComponent(g)}`, group: g, classCode, groupName: groupLabel(g), groupSort: groupSortOf(g), topic: '', hypothesis: '',
+      status: 'draft', progress: 1, answers: { group: { name: `${g}모둠` } }, sectionsAt: {} };
+  }
+  function mergeChat(localChat, remoteChat) {
+    const have = new Set(localChat.map((m) => m.id));
+    let added = 0;
+    for (const m of remoteChat || []) if (m.id && !have.has(m.id)) { localChat.push(m); have.add(m.id); added++; }
+    if (added) localChat.sort((a, b) => (a.t || 0) - (b.t || 0));
+    return added;
   }
 
-  let syncTimer = null;
   const api = {
-    onSync: null, // (state: 'saving' | 'ok' | 'error') => void
-    async createReport({ classCode, groupName, groupSort }) {
+    groupOf,
+
+    /** 모둠 보고서 열기: 서버의 최신 내용 + 이 기기 복사본 */
+    async openGroup(g) {
+      const id = `g${encodeURIComponent(g)}`;
       const all = read();
-      const id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      all[id] = { classCode, groupName, groupSort, topic: '', hypothesis: '', status: 'draft', progress: 1,
-        answers: { group: { name: groupName } }, createdAt: Date.now(), updatedAt: Date.now() };
+      let r = all[id] || blank(g);
+      try {
+        const remote = (await get({ group: g })).report;
+        if (remote) {
+          r = { ...r, ...remote, progress: r.progress || 1, answers: { ...r.answers }, sectionsAt: { ...(r.sectionsAt || {}) } };
+          api.mergeInto(r, remote, new Set());
+        }
+      } catch { /* 오프라인이면 이 기기 복사본으로 */ }
+      all[id] = r;
       write(all);
-      return { id };
+      return id;
     },
+
     async getReport(id) {
       const r = read()[id];
-      return r ? { id, ...r } : null;
+      return r ? clone(r) : null;
     },
-    async save(id, patch) {
-      const all = read();
-      if (!all[id]) throw new Error('not found');
-      applyPatch(all[id], patch);
-      all[id].updatedAt = Date.now();
-      write(all);
-      // 이미 대시보드에 올린 보고서는 고친 내용도 잠시 뒤 서버에 반영
-      if (all[id].status === 'submitted') {
-        clearTimeout(syncTimer);
-        syncTimer = setTimeout(() => api.sync(id).catch(() => {}), 2500);
+
+    /** 서버 내용을 r(메모리의 보고서)에 합침. skip에 있는 항목(지금 쓰는 중)은 건너뜀. 바뀐 항목 목록을 돌려줌 */
+    mergeInto(r, remote, skip) {
+      const changed = [];
+      r.sectionsAt = r.sectionsAt || {};
+      for (const [q, at] of Object.entries(remote.sectionsAt || {})) {
+        if (skip.has(q) || !(at > (r.sectionsAt[q] || 0))) continue;
+        const val = clone(remote.answers[q]) || {};
+        if (q === 'concl') val.chat = r.answers.concl?.chat || [];
+        r.answers[q] = val;
+        r.sectionsAt[q] = at;
+        changed.push(q);
       }
+      r.answers.concl = r.answers.concl || {};
+      if (!Array.isArray(r.answers.concl.chat)) r.answers.concl.chat = [];
+      const chatAdded = mergeChat(r.answers.concl.chat, remote.answers?.concl?.chat);
+      if (remote.status === 'submitted') r.status = 'submitted';
+      return { changed, chatAdded };
     },
-    async sync(id) {
-      const r = read()[id];
-      if (!r) return;
-      api.onSync?.('saving');
-      try {
-        await post({ action: 'save', report: await toServer(id, r) });
-        api.onSync?.('ok');
-      } catch (e) {
-        api.onSync?.('error');
-        clearTimeout(syncTimer);
-        syncTimer = setTimeout(() => api.sync(id).catch(() => {}), 8000);
-        throw e;
-      }
+
+    /** 다른 모둠원이 고친 내용 가져오기 */
+    async fetchGroup(id) {
+      return (await get({ group: groupOf(id) })).report;
     },
-    async submit(id, patch) {
+
+    remember(r) {
       const all = read();
-      applyPatch(all[id], { ...patch, status: 'submitted' });
-      all[id].updatedAt = Date.now();
+      const copy = clone(r);
+      delete copy._update; delete copy._next;
+      all[r.id] = copy;
       write(all);
-      clearTimeout(syncTimer);
-      await api.sync(id);
     },
+
+    /** 바뀐 항목만 서버에 저장. patch: { 'answers.topic': {...}, progress, ... } */
+    async save(id, patch, live) {
+      const all = read();
+      const r = all[id] || blank(groupOf(id));
+      const jobs = [];
+      for (const [k, v] of Object.entries(patch)) {
+        if (k.startsWith('answers.')) {
+          const q = k.slice(8);
+          r.answers[q] = clone(v);
+          jobs.push(q);
+        } else if (k === 'progress') r.progress = Math.max(r.progress || 1, v);
+      }
+      all[id] = r;
+      write(all);
+      const g = groupOf(id);
+      await Promise.all(jobs.map(async (q) => {
+        const value = live?.answers?.[q] ?? patch[`answers.${q}`];
+        if (q === 'result') {
+          await uploadGraphsInPlace(value?.base?.graphs);
+          await uploadGraphsInPlace(value?.new?.graphs);
+        }
+        const send = clone(value) || {};
+        if (q === 'concl') delete send.chat;
+        const { at } = await post({ action: 'section', group: g, qid: q, value: send });
+        if (live) { live.sectionsAt = live.sectionsAt || {}; live.sectionsAt[q] = Math.max(live.sectionsAt[q] || 0, at); }
+        const all2 = read();
+        if (all2[id]) {
+          all2[id].sectionsAt = { ...(all2[id].sectionsAt || {}), [q]: at };
+          if (q === 'result' && live) all2[id].answers.result = clone(live.answers.result);
+          write(all2);
+        }
+      }));
+    },
+
+    async submit(id, patch, live) {
+      await api.save(id, patch, live);
+      await post({ action: 'submit', group: groupOf(id) });
+      const all = read();
+      if (all[id]) { all[id].status = 'submitted'; write(all); }
+    },
+
+    /** AI 대화 메시지 보내기(모둠원 모두에게 보임) */
+    async addChat(id, messages) {
+      const { chat } = await post({ action: 'chat', group: groupOf(id), messages });
+      return chat;
+    },
+
     // 대시보드: 서버에서 10초마다 새로 불러옵니다.
-    watchBoard(classCode, onData, onError) {
+    watchBoard(cc, onData, onError) {
       let stop = false;
       let timer = null;
       const load = async () => {
         try {
-          const res = await fetch(`${API}?classCode=${encodeURIComponent(classCode)}&t=${Date.now()}`, { cache: 'no-store' });
-          const data = await res.json();
-          if (!data.ok) throw new Error(data.error);
+          const data = await get({});
           if (!stop) onData(data.reports, false);
         } catch (e) { if (!stop) onError?.(e); }
         if (!stop) timer = setTimeout(load, 10000);
@@ -781,27 +964,29 @@ function createSyncStore() {
       load();
       return () => { stop = true; clearTimeout(timer); };
     },
-    // 다른 기기에서 고치려고 열 때: 서버의 최신 보고서를 이 기기로 가져옴
-    async pull(id, classCode) {
-      const res = await fetch(`${API}?classCode=${encodeURIComponent(classCode)}&id=${encodeURIComponent(id)}&t=${Date.now()}`, { cache: 'no-store' });
-      const data = await res.json();
-      if (!data.ok || !data.report) throw new Error('not found');
-      const all = read();
-      const prev = all[id] || {};
-      all[id] = { ...prev, ...data.report, progress: QUESTIONS.length, status: 'submitted' };
-      delete all[id].id;
-      write(all);
+
+    /** 대시보드에서 '수정하기': 모둠 보고서면 그대로 열고, 예전 방식 보고서는 모둠 보고서로 옮김 */
+    async pull(id) {
+      const g = groupOf(id);
+      if (g) return api.openGroup(g);
+      const legacy = (await get({ id })).report;
+      if (!legacy) throw new Error('not found');
+      const lg = groupKeyOf(legacy.groupName || '') || '기타';
+      for (const [q, v] of Object.entries(legacy.answers || {})) {
+        if (q === 'concl' && Array.isArray(v?.chat) && v.chat.length) {
+          await post({ action: 'chat', group: lg, messages: v.chat.map((m, i) => ({ ...m, id: m.id || `old${i}`, t: m.t || i })) });
+        }
+        await post({ action: 'section', group: lg, qid: q, value: v });
+      }
+      if (legacy.status === 'submitted') await post({ action: 'submit', group: lg });
+      return api.openGroup(lg);
     },
-    async remove(ids, password, classCode) {
-      await post({ action: 'delete', ids, password, classCode });
+
+    async remove(ids, password) {
+      await post({ action: 'delete', ids: ids.slice(0, 1), password });
       const all = read();
       ids.forEach((id) => delete all[id]);
       write(all);
-    },
-    async findByGroup(classCode, groupName) {
-      return Object.entries(read())
-        .filter(([, r]) => r.classCode === classCode && r.groupName === groupName)
-        .map(([id, r]) => ({ id, ...r }));
     },
   };
   return api;
@@ -840,6 +1025,32 @@ function lsSet(k, v) { try { v === null ? localStorage.removeItem(k) : localStor
 function claims() { try { return JSON.parse(lsGet(LS.claims) || '[]'); } catch { return []; } }
 function addClaim(id) { const c = new Set(claims()); c.add(id); lsSet(LS.claims, JSON.stringify([...c])); }
 function canEdit(r) { return !!r; }
+// ── 나(모둠·번호·이름) ───────────────────────────────
+function getMe() { try { return JSON.parse(lsGet('cr.me') || 'null'); } catch { return null; } }
+function setMe(me) { lsSet('cr.me', JSON.stringify(me)); paintMe(); }
+// 모둠 이름: 숫자(3), '3모둠', '사랑' 모두 가능. 끝의 '모둠'은 떼고 같은 모둠으로 봄
+function groupKeyOf(v) {
+  let s = String(v ?? '').trim().replace(/\s+/g, ' ').replace(/\s*모둠$/, '').slice(0, 10);
+  if (/^\d+$/.test(s)) s = String(Number(s));
+  return s;
+}
+function groupLabel(k) { const s = groupKeyOf(k); return s ? `${s}모둠` : ''; }
+function groupSortOf(k) { const s = groupKeyOf(k); return /^\d+$/.test(s) ? Number(s) : 999; }
+function meLabel(m = getMe()) { return m ? `${m.no}번${m.name ? ` ${m.name}` : ''}` : ''; }
+function byLabel(by, groupName) {
+  if (!by) return '';
+  const g = by.g && groupName && groupLabel(by.g) !== groupName ? `${groupLabel(by.g)} ` : '';
+  return `${g}${by.no}번${by.name ? ` ${by.name}` : ''}`;
+}
+function stamp() { const m = getMe(); return m ? { g: m.g, no: m.no, name: m.name || '', at: Date.now() } : null; }
+function paintMe() {
+  const m = getMe();
+  const el = document.getElementById('me-label');
+  if (!el) return;
+  el.hidden = !m;
+  if (m) el.textContent = `${groupLabel(m.g)} ${meLabel(m)}`;
+}
+
 function allDone() {
   return report.progress === QUESTIONS.length
     && QUESTIONS.every((q) => missingRequired(q, report.answers[q.id]).length === 0);
@@ -869,7 +1080,7 @@ let syncState = null;
 function renderStatus() {
   if (!report || !location.hash.startsWith('#/write')) { $status.hidden = true; return; }
   $status.hidden = false;
-  let cls = 'ok', text = report.status === 'submitted' ? '저장 · 대시보드 반영 완료 ✓' : '이 기기에 저장 완료 ✓';
+  let cls = 'ok', text = report.status === 'submitted' ? '모둠 보고서 저장 · 대시보드 반영 ✓' : '모둠 보고서에 저장 완료 ✓';
   if (lastError) { cls = 'error'; text = lastError; }
   else if (pending) { cls = 'saving'; text = '저장 중…'; }
   else if (syncState === 'saving') { cls = 'saving'; text = '대시보드에 반영 중…'; }
@@ -886,7 +1097,8 @@ function track(promise) {
     .then(() => { lastError = null; })
     .catch((e) => {
       console.error(e);
-      lastError = (e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''))) ? '저장 공간이 가득 찼어요 · 사진을 지우거나 줄여 주세요' : '저장하지 못했어요';
+      lastError = navigator.onLine ? '저장하지 못했어요 · 잠시 뒤 자동으로 다시 저장' : '인터넷 연결 끊김 · 연결되면 다시 저장';
+      setTimeout(() => flushAll(), 6000);
       throw e;
     })
     .finally(() => { pending--; renderStatus(); });
@@ -920,12 +1132,19 @@ function buildPatch(all) {
   Object.assign(patch, derivedFields(), { progress: report.progress });
   return patch;
 }
+const savingQ = new Set();
 function flushAll(all = false) {
   clearTimeout(saveTimer);
   if (!report || (!dirty.size && !all)) return Promise.resolve();
+  const qs = all ? QUESTIONS.map((q) => q.id) : [...dirty];
   const patch = buildPatch(all);
   dirty.clear();
-  return track(store.save(report.id, patch)).catch(() => {});
+  qs.forEach((q) => savingQ.add(q));
+  const live = report;
+  return track(store.save(live.id, patch, live))
+    .then(() => store.remember(live))
+    .catch(() => { qs.forEach((q) => dirty.add(q)); })
+    .finally(() => qs.forEach((q) => savingQ.delete(q)));
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
 window.addEventListener('pagehide', () => flushAll());
@@ -953,8 +1172,11 @@ function updateBack(hash) {
   }
 }
 
+let teamTimer = null;
+const typedAt = {};
 async function route() {
   closeModal();
+  clearInterval(teamTimer);
   if (boardUnsub) { boardUnsub(); boardUnsub = null; }
   const hash = location.hash || '#/';
   document.getElementById('nav-board').hidden = hash.startsWith('#/board');
@@ -984,40 +1206,54 @@ async function viewStart() {
       <h1 class="start-title">연소 과정에서 산소와 이산화탄소는 어떻게 변할까?</h1>
       ${current ? `
         <div class="resume card">
-          <p><b>${esc(current.groupName)}</b>이(가) 쓰던 보고서가 있어요.</p>
+          <p><b>${esc(current.groupName)}</b> 모둠 보고서를 쓰고 있었어요.${getMe() ? ` <span class="muted">(나: ${esc(meLabel())})</span>` : ''}</p>
           <p class="muted">${esc(current.topic || '아직 탐구 주제를 쓰지 않았어요')} · ${current.status === 'submitted' ? '대시보드에 올라감' : `${Math.min(current.progress || 1, QUESTIONS.length)} / ${QUESTIONS.length}번째 질문까지 씀`}</p>
           <button class="btn btn-primary btn-lg" data-resume>이어서 쓰기</button>
         </div>` : ''}
       <form class="ask card" novalidate>
-        <label class="ask-label" for="group-input">몇 모둠인가요?</label>
-        <div class="ask-row">
-          <input id="group-input" class="input input-xl" maxlength="20" autocomplete="off" placeholder="예: 1모둠" required />
-          <button class="btn btn-primary btn-lg" type="submit">시작하기</button>
+        <p class="ask-label">몇 모둠 몇 번인가요?</p>
+        <div class="ask-row who-row">
+          <label class="who-field"><input id="group-input" class="input input-xl group-in" maxlength="10" autocomplete="off" placeholder="3" required /><span>모둠</span></label>
+          <label class="who-field"><input id="no-input" class="input input-xl" type="number" inputmode="numeric" min="1" max="40" autocomplete="off" required /><span>번</span></label>
         </div>
-        <p class="hint">숫자만 써도 돼요. (예: 3 → 3모둠) 이름이나 학번은 쓰지 않아요. 같은 모둠 이름을 쓰면 이 기기에서 쓰던 보고서를 이어 써요.</p>
+        <label class="who-name">이름 <span class="opt">(선택)</span>
+          <input id="name-input" class="input" maxlength="10" autocomplete="off" placeholder="쓰지 않아도 돼요" />
+        </label>
+        <button class="btn btn-primary btn-lg ask-go" type="submit">시작하기</button>
+        <p class="hint">같은 모둠은 <b>하나의 보고서</b>를 함께 써요. 각자 맡은 항목을 쓰면 자동으로 합쳐지고, 항목마다 <b>작성자</b>(예: 2번 민지)가 표시돼요.</p>
         <p class="form-error" hidden></p>
       </form>
       <p class="start-foot"><a href="#/board">완성한 보고서 대시보드 보기 →</a></p>
     </section>`);
   $app.append(el);
 
-  el.querySelector('[data-resume]')?.addEventListener('click', () => go('#/write'));
+  el.querySelector('[data-resume]')?.addEventListener('click', () => {
+    if (!getMe()) { err.textContent = '먼저 아래에 모둠과 번호를 써 주세요.'; err.hidden = false; input.focus(); return; }
+    go('#/write');
+  });
   const form = el.querySelector('form');
   const input = el.querySelector('#group-input');
+  const noInput = el.querySelector('#no-input');
+  const nameInput = el.querySelector('#name-input');
   const err = el.querySelector('.form-error');
+  const me = getMe();
+  if (me) { input.value = me.g; noInput.value = me.no; nameInput.value = me.name || ''; }
   if (!current) input.focus();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = normalizeGroup(input.value);
-    if (!name) { err.textContent = '모둠 이름을 써 주세요.'; err.hidden = false; input.focus(); return; }
+    const g = groupKeyOf(input.value);
+    const no = parseInt(noInput.value, 10);
+    if (!g) { err.textContent = '모둠을 써 주세요. (예: 3, 사랑)'; err.hidden = false; input.focus(); return; }
+    if (!(no >= 1 && no <= 40)) { err.textContent = '내 번호를 숫자로 써 주세요. (예: 2)'; err.hidden = false; noInput.focus(); return; }
+    setMe({ g, no, name: nameInput.value.trim().slice(0, 10) });
+    const name = groupLabel(g);
     const btn = form.querySelector('button');
     btn.disabled = true; btn.textContent = '준비 중…';
     try {
-      const existing = await store.findByGroup(CLASS, name);
-      if (existing.length) { lsSet(LS.current, existing[0].id); go('#/write'); return; }
-      const { id } = await store.createReport({ classCode: CLASS, groupName: name, groupSort: groupSort(name) });
+      const id = await store.openGroup(g);
       lsSet(LS.current, id);
+      report = null;
       go('#/write');
     } catch (ex) {
       console.error(ex);
@@ -1033,15 +1269,19 @@ async function viewStart() {
 async function viewWrite() {
   const id = lsGet(LS.current);
   if (!id) { go('#/'); return; }
+  if (!getMe()) { toast('먼저 모둠과 번호를 써 주세요.'); go('#/'); return; }
   if (!report || report.id !== id) {
     $app.innerHTML = '<p class="loading">보고서를 불러오는 중…</p>';
     let r = null;
+    try { const g = store.groupOf(id); if (g) await store.openGroup(g); } catch (e) { console.error(e); }
     try { r = await store.getReport(id); } catch (e) { console.error(e); }
     if (!r) {
       lsSet(LS.current, null); go('#/'); return;
     }
     r.answers = r.answers || {};
-    r.progress = Math.max(1, Math.min(r.progress || 1, QUESTIONS.length));
+    // 모둠원이 이미 쓴 항목까지는 펼쳐서 보여 줌
+    const furthest = Math.max(-1, ...Object.keys(r.sectionsAt || {}).map((q) => QUESTIONS.findIndex((x) => x.id === q)));
+    r.progress = Math.max(1, Math.min(Math.max(r.progress || 1, furthest + 1), QUESTIONS.length));
     report = r;
   }
 
@@ -1067,6 +1307,15 @@ async function viewWrite() {
   if (report.status === 'submitted') {
     wrap.append(h(`<div class="note note-ok">이 보고서는 대시보드에 올라가 있어요. 고친 내용은 자동으로 저장되어 대시보드에도 반영돼요.</div>`));
   }
+
+  // 항목 바로 가기: 각자 맡은 항목으로 바로 이동
+  const jump = h(`
+    <nav class="jump" aria-label="항목 바로 가기">
+      <span class="jump-label">맡은 항목 바로 가기</span>
+      ${QUESTIONS.map((q, i) => `<button type="button" class="jump-btn" data-i="${i}"><b>${i + 1}</b> ${esc(q.title)}</button>`).join('')}
+    </nav>`);
+  wrap.append(jump);
+  jump.querySelectorAll('.jump-btn').forEach((b) => b.addEventListener('click', () => jumpTo(Number(b.dataset.i))));
 
   const list = h(`<div class="q-list"></div>`);
   wrap.append(list);
@@ -1099,6 +1348,11 @@ async function viewWrite() {
     const lastShown = report.progress === QUESTIONS.length;
     const lastOk = missingRequired(QUESTIONS.at(-1), report.answers[QUESTIONS.at(-1).id]).length === 0;
     finish.hidden = !(lastShown && lastOk);
+    jump.querySelectorAll('.jump-btn').forEach((b) => {
+      const q = QUESTIONS[Number(b.dataset.i)];
+      const a = report.answers[q.id];
+      b.classList.toggle('done', missingRequired(q, a).length === 0 && (q.id === 'group' || !!a?._by));
+    });
     sections.forEach((s) => s.refresh());
     paintThumbPick();
   }
@@ -1122,12 +1376,76 @@ async function viewWrite() {
   report._update = updateProgress;
   updateProgress();
 
+  function jumpTo(i) {
+    while (report.progress < i + 1) {
+      report.progress++;
+      const s = renderQuestion(report.progress - 1);
+      list.append(s.el);
+      sections.push(s);
+      s.setOpen(false);
+    }
+    sections.forEach((s, k) => { if (k !== i && !s.el.contains(document.activeElement)) s.setOpen(false); });
+    sections[i].setOpen(true);
+    updateProgress();
+    sections[i].el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── 다른 모둠원이 고친 항목을 8초마다 가져와 합치기 ──
+  function replaceSection(i) {
+    const old = sections[i];
+    const wasOpen = old.el.classList.contains('open');
+    const s = renderQuestion(i);
+    old.el.replaceWith(s.el);
+    sections[i] = s;
+    s.setOpen(wasOpen);
+  }
+  function busyQids() {
+    const b = new Set([...dirty, ...savingQ]);
+    // 지금 커서가 있고 최근 15초 안에 글자를 친 항목은 덮어쓰지 않음
+    const act = document.activeElement?.closest?.('.q');
+    const aq = act && QUESTIONS[Number(act.dataset.index)]?.id;
+    if (aq && Date.now() - (typedAt[aq] || 0) < 15000) b.add(aq);
+    return b;
+  }
+  async function pullTeam() {
+    if (document.visibilityState !== 'visible' || !report || location.hash !== '#/write') return;
+    let remote;
+    try { remote = await store.fetchGroup(report.id); } catch { return; }
+    if (!remote || !report) return;
+    const { changed, chatAdded } = store.mergeInto(report, remote, busyQids());
+    if (!changed.length && !chatAdded) return;
+    // 다른 모둠원이 더 뒤 항목까지 썼다면 그 항목도 보여 줌
+    const furthest = Math.max(...Object.keys(remote.sectionsAt || {}).map((q) => QUESTIONS.findIndex((x) => x.id === q)));
+    while (report.progress < Math.min(QUESTIONS.length, furthest + 1)) {
+      report.progress++;
+      const s = renderQuestion(report.progress - 1);
+      list.append(s.el);
+      sections.push(s);
+      s.setOpen(false);
+    }
+    changed.forEach((q) => {
+      const i = QUESTIONS.findIndex((x) => x.id === q);
+      if (i >= 0 && i < sections.length) replaceSection(i);
+    });
+    if (chatAdded) document.querySelector('.aichat')?._repaint?.();
+    const who = changed.map((q) => report.answers[q]?._by).filter(Boolean)
+      .filter((b) => !(b.g === getMe()?.g && b.no === getMe()?.no));
+    if (who.length) {
+      const q = QUESTIONS.find((x) => x.id === changed[0]);
+      toast(`${byLabel(who[0], report.groupName)}이(가) ‘${q.title}’을(를) 고쳤어요.${changed.length > 1 ? ` (외 ${changed.length - 1}개 항목)` : ''}`);
+    }
+    updateProgress();
+    store.remember(report);
+  }
+  clearInterval(teamTimer);
+  teamTimer = setInterval(pullTeam, 8000);
+
   // 다음 질문 열기
   report._next = (fromIndex) => {
     const q = QUESTIONS[fromIndex];
     const miss = missingRequired(q, report.answers[q.id]);
     const sec = sections[fromIndex];
-    if (miss.length) { sec.showMissing(miss); return; }
+    if (miss.length) toast('빈 칸이 있어도 괜찮아요. 나중에 모둠원과 함께 채워요.');
     sec.showMissing([]);
     sec.setOpen(false);
     if (fromIndex + 1 < sections.length) {
@@ -1153,11 +1471,11 @@ async function viewWrite() {
     flushAll();
     openModal(`${reportDoc(report)}
       <div class="modal-actions sticky-actions">
-        <button class="btn btn-ghost" data-big>발표용 크게 보기</button>
+        <button class="btn btn-ghost" data-big>발표하기 (슬라이드)</button>
         <button class="btn btn-ghost" data-close>계속 고치기</button>
         <button class="btn btn-finish btn-submit-now" type="button">바로 제출</button>
       </div>`);
-    bindBig();
+    bindBig(report);
     $modalBody.querySelector('.btn-submit-now').addEventListener('click', () => {
       closeModal(true);
       finish.querySelector('.btn-finish').click();
@@ -1184,7 +1502,7 @@ async function viewWrite() {
     btn.textContent = '올리는 중…';
     clearTimeout(saveTimer);
     dirty.clear();
-    const p = store.submit(report.id, buildPatch(true));
+    const p = store.submit(report.id, buildPatch(true), report);
     report.status = 'submitted';
     try {
       await track(p);
@@ -1224,6 +1542,7 @@ function renderQuestion(index) {
         <span class="q-sum-body">
           <span class="q-sum-title">${esc(q.title)}</span>
           <span class="q-sum-text"></span>
+          <span class="q-sum-by"></span>
         </span>
         <span class="q-edit">고치기</span>
       </button>
@@ -1231,6 +1550,7 @@ function renderQuestion(index) {
         <header class="q-head">
           <span class="q-num">${index + 1}</span>
           <h2>${esc(q.title)}</h2>
+          <span class="q-by"></span>
         </header>
         ${q.lead ? `<p class="q-lead">${q.lead}</p>` : ''}
         <div class="q-fields"></div>
@@ -1245,7 +1565,12 @@ function renderQuestion(index) {
   const fieldsEl = el.querySelector('.q-fields');
   const refreshers = [];
   for (const f of q.fields) {
-    const node = renderField(q, f, ans, () => { markDirty(q.id); report._update?.(); });
+    const node = renderField(q, f, ans, () => {
+      typedAt[q.id] = Date.now();
+      if (f.type !== 'aichat') ans._by = stamp();
+      markDirty(q.id);
+      report._update?.();
+    });
     if (node.el) fieldsEl.append(node.el);
     if (node.refresh) refreshers.push(node.refresh);
   }
@@ -1264,6 +1589,9 @@ function renderQuestion(index) {
       const s = summaryLine(q, ans);
       const miss = missingRequired(q, ans);
       sumText.textContent = s || '아직 쓰지 않았어요';
+      const who = ans._by ? `작성자: ${byLabel(ans._by, report.groupName)}` : '';
+      el.querySelector('.q-by').textContent = who;
+      el.querySelector('.q-sum-by').textContent = who;
       el.classList.toggle('incomplete', miss.length > 0);
       if (!missEl.hidden && miss.length === 0) missEl.hidden = true;
     },
@@ -1363,7 +1691,6 @@ function renderField(q, f, ans, changed) {
         changed();
       }));
       paint();
-      if (fresh) setTimeout(changed, 0);
       return { el };
     }
     case 'group': {
@@ -1385,10 +1712,11 @@ function renderField(q, f, ans, changed) {
       refresh();
       return { el, refresh };
     }
+    case 'aichat': return renderAiChat(f, ans, changed);
     case 'text':
     case 'textarea': {
       const isArea = f.type === 'textarea';
-      const example = f.exampleFn ? ' ' : (f.placeholder || '').replace(/^예:\s*/, '');
+      const example = f.noExample ? '' : f.exampleFn ? ' ' : (f.placeholder || '').replace(/^예:\s*/, '');
       const el = h(`
         <div class="field" data-key="${f.key}">
           <div class="label-row">
@@ -1415,7 +1743,18 @@ function renderField(q, f, ans, changed) {
         autoGrow();
         changed();
       }));
-      return { el };
+      if (!f.lockIf) return { el };
+      const note = h(`<p class="lock-note" hidden>${esc(f.lockNote || '')}</p>`);
+      el.append(note);
+      const refresh = () => {
+        const locked = f.lockIf(ans);
+        input.readOnly = locked;
+        el.classList.toggle('locked', locked);
+        note.hidden = !locked;
+        if (locked && input.value !== (ans[f.key] || '')) { input.value = ans[f.key] || ''; autoGrow(); }
+      };
+      refresh();
+      return { el, refresh };
     }
     case 'choice': {
       const el = h(`
@@ -1525,6 +1864,9 @@ function shrinkImage(file, maxSide = 1280, quality = 0.8) {
 function renderImageField(f, ans, changed) {
   ans[f.key] = Array.isArray(ans[f.key]) ? ans[f.key] : [];
   const list = ans[f.key];
+  const capKey = `${f.key}Cap`;
+  ans[capKey] = Array.isArray(ans[capKey]) ? ans[capKey] : [];
+  const caps = ans[capKey];
   const el = h(`
     <div class="field image-field" data-key="${f.key}">
       <span class="label">${esc(f.label)} <span class="opt">(최대 ${f.max}장)</span></span>
@@ -1547,9 +1889,16 @@ function renderImageField(f, ans, changed) {
       <figure class="thumb">
         <img src="${imgSrc(src)}" alt="그래프 사진 ${i + 1}" data-zoom />
         <button type="button" class="thumb-del" data-i="${i}" aria-label="사진 ${i + 1} 지우기">지우기</button>
+        <input class="input cap-in" data-i="${i}" maxlength="40" placeholder="사진 설명 (예: 산소 농도 그래프)" aria-label="사진 ${i + 1} 설명" />
       </figure>`).join('');
+    thumbs.querySelectorAll('.cap-in').forEach((inp) => {
+      const i = Number(inp.dataset.i);
+      inp.value = caps[i] || '';
+      inp.addEventListener('input', () => { caps[i] = inp.value; changed(); });
+    });
     thumbs.querySelectorAll('.thumb-del').forEach((b) => b.addEventListener('click', () => {
       list.splice(Number(b.dataset.i), 1);
+      caps.splice(Number(b.dataset.i), 1);
       paint();
       changed();
     }));
@@ -1621,19 +1970,181 @@ function resultTableHtml(r) {
     <p class="delta-note">%p(퍼센트포인트)는 % 값끼리 뺀 차이예요. 예: 20.9%에서 17.4%가 되면 −3.5%p예요.</p>`;
 }
 
+// ── AI 탐구 도우미 (Gemini) ───────────────────────────
+const AI_HELLO = '안녕하세요! 저는 AI 탐구 도우미예요. 여러분이 쓴 처음 분석문과 그래프, 측정값을 함께 볼게요. 처음 분석문을 쓴 다음 질문해 주세요. 먼저, 기본 실험 그래프에서 산소 농도는 시간이 지나면서 어떻게 변했나요?';
+const AI_MAX = 40;
+
+async function toDataUrl(src) {
+  if (!src) return null;
+  if (src.startsWith('data:')) return src;
+  try {
+    const blob = await (await fetch(imgSrc(src))).blob();
+    return await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(null); r.readAsDataURL(blob); });
+  } catch { return null; }
+}
+
+async function aiRequest(mode, messages) {
+  const a = report.answers;
+  const res = a.result || {};
+  const images = (await Promise.all([res.base?.graphs?.[0], res.new?.graphs?.[0]].map(toDataUrl))).filter(Boolean);
+  const context = {
+    title: a.topic?.title, topic: a.topic?.text, hypothesis: a.hypo?.text,
+    baseCond: a.vars?.base, newCond: a.vars?.new, base: res.base, inq: res.new, compare: res.compare,
+    first: a.concl?.first,
+  };
+  const r = await fetch('/api/chat', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ mode, messages, context, images }),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.ok) {
+    const e = new Error(data.error || r.status);
+    e.code = data.error || r.status;
+    throw e;
+  }
+  return data.text;
+}
+
+function aiErrorText(e) {
+  if (e.code === 'busy') return 'AI가 지금 바빠요. 10초쯤 뒤에 다시 보내 주세요.';
+  if (e.code === 'nokey') return 'AI가 아직 연결되지 않았어요. 선생님께 알려 주세요. (API 키 설정 필요)';
+  if (e.code === 'badkey') return 'AI 연결 열쇠(API 키)가 맞지 않아요. 선생님께 알려 주세요.';
+  if (!navigator.onLine) return '인터넷 연결이 끊겼어요. 연결을 확인하고 다시 보내 주세요.';
+  return 'AI가 답하지 못했어요. 잠시 뒤 다시 보내 주세요.';
+}
+
+function msgId() { return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`; }
+
+function renderAiChat(f, ans, changed) {
+  if (!Array.isArray(ans[f.key]) || !ans[f.key].length) ans[f.key] = [{ role: 'ai', text: AI_HELLO }];
+  const log = ans[f.key];
+  const el = h(`
+    <div class="field aichat" data-key="${f.key}">
+      <span class="label">🤖 ${esc(f.label)}</span>
+      <p class="aichat-note">우리 모둠 모두가 같은 대화를 봐요. 처음 분석문을 쓴 뒤에 질문할 수 있어요. AI는 정답을 바로 알려 주지 않고 질문으로 생각을 도와줘요. 우리 그래프의 숫자를 근거로 대답해 보세요. AI도 틀릴 수 있으니 꼭 우리 데이터와 비교해요.</p>
+      <div class="chat-log" aria-live="polite"></div>
+      <form class="chat-form" novalidate>
+        <textarea class="input chat-input" rows="2" maxlength="500" placeholder="여기에 대답이나 질문을 써요"></textarea>
+        <button class="btn btn-primary chat-send" type="submit">보내기</button>
+      </form>
+      <div class="chat-tools">
+        <button type="button" class="btn btn-ghost btn-sm" data-sum>📝 대화 요약 넣기</button>
+      </div>
+      <p class="chat-err" hidden></p>
+    </div>`);
+  const logEl = el.querySelector('.chat-log');
+  const form = el.querySelector('form');
+  const input = el.querySelector('.chat-input');
+  const sendBtn = el.querySelector('.chat-send');
+  const err = el.querySelector('.chat-err');
+  let busy = false;
+
+  function paint(thinking) {
+    logEl.innerHTML = log.map((m) => `<div class="msg msg-${m.role}"><span class="who">${m.role === 'ai' ? 'AI 도우미' : esc(m.by ? byLabel(m.by, report.groupName) : '우리 모둠')}</span><p>${nl(m.text)}</p></div>`).join('')
+      + (thinking ? '<div class="msg msg-ai thinking"><span class="who">AI 도우미</span><p>생각하는 중<span class="dots">…</span></p></div>' : '');
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function setBusy(b) {
+    busy = b;
+    sendBtn.disabled = b;
+    el.querySelectorAll('.chat-tools button').forEach((x) => (x.disabled = b));
+  }
+  const say = (t) => { err.textContent = t; err.hidden = !t; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || busy) return;
+    if (log.length >= AI_MAX) { say('대화가 길어졌어요. ‘대화 요약 넣기’로 알게 된 점을 정리해 보세요.'); return; }
+    if (!(ans.first || '').trim()) {
+      say('먼저 위의 ‘처음 분석문’을 써야 AI에게 질문할 수 있어요.');
+      el.closest('.q-fields')?.querySelector('[data-key=first] textarea')?.focus();
+      return;
+    }
+    say('');
+    if (!ans.firstLockedAt) {
+      // 처음 분석문을 이 순간의 내용으로 고정하고, 고친 분석문 칸에 옮겨 적어 둠
+      ans.firstLockedAt = Date.now();
+      ans.firstBy = stamp();
+      const box = el.closest('.q-fields')?.querySelector('[data-key=learned] textarea');
+      if (!(ans.learned || '').trim()) {
+        ans.learned = ans.first;
+        if (box) { box.value = ans.first; box.dispatchEvent(new Event('input', { bubbles: true })); }
+      }
+    }
+    const um = { id: msgId(), role: 'user', text, by: stamp(), t: Date.now() };
+    log.push(um);
+    markDirty('concl');
+    store.addChat(report.id, [um]).catch(() => {});
+    input.value = '';
+    setBusy(true);
+    paint(true);
+    try {
+      const reply = await aiRequest('chat', log);
+      const am = { id: msgId(), role: 'ai', text: reply, by: stamp(), t: Date.now() };
+      log.push(am);
+      store.addChat(report.id, [am]).catch(() => {});
+    } catch (ex) {
+      say(aiErrorText(ex));
+    } finally {
+      setBusy(false);
+      paint(false);
+      input.focus();
+    }
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+  el.querySelector('[data-sum]').addEventListener('click', async () => {
+    if (busy) return;
+    if (!log.some((m) => m.role === 'user')) { say('먼저 AI와 대화를 몇 번 나눠 보세요.'); return; }
+    say('');
+    setBusy(true);
+    const btn = el.querySelector('[data-sum]');
+    btn.textContent = '요약하는 중…';
+    try {
+      const text = await aiRequest('summary', log);
+      const box = el.closest('.q-fields')?.querySelector('[data-key=aiSummary] textarea');
+      if (box) {
+        box.value = text;
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('요약을 넣었어요. 우리 모둠 말로 고쳐 써도 돼요.');
+      }
+    } catch (ex) {
+      say(aiErrorText(ex));
+    } finally {
+      btn.textContent = '📝 대화 요약 넣기';
+      setBusy(false);
+    }
+  });
+  paint(false);
+  el._repaint = () => paint(busy);
+  return { el };
+}
+
 // ── 대시보드 썸네일 ───────────────────────────────────
 function allGraphs(a) {
   const res = a?.result || {};
   const out = [];
   [['base', '기본 실험'], ['new', '탐구 실험']].forEach(([k, name]) => {
     const gs = res[k]?.graphs || [];
-    gs.forEach((src, i) => out.push({ id: `${k}:${i}`, src, name: `${name}${gs.length > 1 ? ` (${i + 1})` : ''}` }));
+    const cs = res[k]?.graphsCap || [];
+    gs.forEach((src, i) => out.push({ id: `${k}:${i}`, src, name: `${name}${cs[i]?.trim() ? ` · ${cs[i].trim()}` : gs.length > 1 ? ` (${i + 1})` : ''}` }));
   });
   return out;
 }
 function thumbOf(a) {
   const list = allGraphs(a);
   return (list.find((g) => g.id === a?.result?.thumb) || list[0])?.src || null;
+}
+
+function figHtml(exp, cap) {
+  const list = exp?.graphs || [];
+  const caps = exp?.graphsCap || [];
+  return list.length
+    ? list.map((src, i) => `<figure><img src="${imgSrc(src)}" alt="${esc(cap)} 그래프 ${i + 1}" data-zoom /><figcaption><b>${esc(cap)}</b>${caps[i]?.trim() ? ` · ${esc(caps[i].trim())}` : list.length > 1 ? ` (${i + 1})` : ''}</figcaption></figure>`).join('')
+    : '';
 }
 
 // ── 보고서 문서 (발표용) ──────────────────────────────
@@ -1644,34 +2155,59 @@ function reportDoc(r) {
   const steps = (a.method?.steps || '').split('\n').map((x) => x.trim().replace(/^([①-⑮]|\d+[.)])\s*/, '')).filter(Boolean);
   const mats = [...(a.materials?.items || []), ...(a.materials?.extra?.trim() ? [a.materials.extra.trim()] : [])];
   const res = a.result || {};
-  const fig = (list, cap) => (list && list.length
-    ? list.map((src, i) => `<figure><img src="${imgSrc(src)}" alt="${cap} 그래프 ${i + 1}" data-zoom /><figcaption>${cap}${list.length > 1 ? ` (${i + 1})` : ''}</figcaption></figure>`).join('')
-    : `<figure class="nofig"><span>${cap} 그래프 사진 없음</span></figure>`);
+  const fig = (exp, cap) => figHtml(exp, cap);
   const c = a.concl || {};
+  const by = (k) => (a[k]?._by ? `<span class="doc-by">작성자: ${esc(byLabel(a[k]._by, r.groupName))}</span>` : '');
+  const people = new Map();
+  Object.values(a).forEach((x) => { if (x?._by) people.set(`${x._by.g}-${x._by.no}`, x._by); });
+  const peopleText = [...people.values()].sort((x, y) => (x.g - y.g) || (x.no - y.no)).map((b) => byLabel(b, r.groupName)).join(', ');
   return `
     <article class="doc">
       <p class="doc-group">${esc(r.groupName || a.group?.name || '')}</p>
       <h1 class="doc-title" id="modal-title">${esc(a.topic?.title || a.topic?.text || '(제목 없음)')}</h1>
-      <section><h2>1. 탐구 주제</h2>${p(a.topic?.text)}</section>
-      <section><h2>2. 탐구 가설</h2>${p(a.hypo?.text)}</section>
-      <section><h2>3. 다르게 할 조건</h2>
+      ${peopleText ? `<p class="doc-people">함께 쓴 사람: ${esc(peopleText)}</p>` : ''}
+      <section><h2>1. 탐구 주제${by('topic')}</h2>${p(a.topic?.text)}</section>
+      <section><h2>2. 탐구 가설${by('hypo')}</h2>${p(a.hypo?.text)}</section>
+      <section><h2>3. 다르게 할 조건${by('vars')}</h2>
         <p><b>기본 실험:</b> ${esc(a.vars?.base || '—')}</p>
         <p><b>탐구 실험:</b> ${esc(a.vars?.new || '—')}</p>
       </section>
-      <section><h2>4. 준비물</h2>${p(mats.join(', '))}</section>
-      <section><h2>5. 탐구 방법</h2>${steps.length ? `<ol class="steps">${steps.map((t, i) => `<li><span class="stepn">${circled[i] || `${i + 1}.`}</span>${esc(t)}</li>`).join('')}</ol>` : '<p class="muted">—</p>'}</section>
-      <section><h2>6. 탐구 결과</h2>
+      <section><h2>4. 준비물${by('materials')}</h2>${p(mats.join(', '))}</section>
+      <section><h2>5. 탐구 방법${by('method')}</h2>${steps.length ? `<ol class="steps">${steps.map((t, i) => `<li><span class="stepn">${circled[i] || `${i + 1}.`}</span>${esc(t)}</li>`).join('')}</ol>` : '<p class="muted">—</p>'}</section>
+      <section><h2>6. 탐구 결과${by('result')}</h2>
         <h3>📊 산소·이산화탄소 그래프</h3>
-        <div class="doc-figs">${fig(res.base?.graphs, '기본 실험')}${fig(res.new?.graphs, '탐구 실험')}</div>
+        <div class="doc-figs">${fig(res.base, '기본 실험')}${fig(res.new, '탐구 실험')}</div>
         ${resultTableHtml(r)}
         <h3>결과 비교</h3>${p(res.compare)}
       </section>
-      <section><h2>7. 탐구 결론</h2>
+      <section><h2>7. 탐구 결론${by('concl')}</h2>
         ${c.match ? `<p><b>우리 모둠의 가설은 ${esc(c.match)}.</b></p>` : ''}
+        ${c.aiSummary?.trim() ? `<p><b>AI와 대화하며 알게 된 점:</b> ${nl(c.aiSummary.trim())}</p>` : ''}
         ${p(c.learned)}
         ${c.more?.trim() ? `<p>${nl(c.more.trim())}</p>` : ''}
       </section>
     </article>`;
+}
+
+// 선생님용: 처음 분석문 ↔ 고친 분석문, AI 대화 기록
+function teacherView(r) {
+  const c = r.answers?.concl || {};
+  const chat = Array.isArray(c.chat) ? c.chat : [];
+  const t = (x) => (x ? new Date(x).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
+  return `
+    <section class="teacher">
+      <details>
+        <summary>선생님용 · 처음 분석문과 고친 분석문 비교</summary>
+        <div class="cmp">
+          <div><p class="cmp-h">처음 분석문 ${c.firstLockedAt ? `<span class="muted">(${t(c.firstLockedAt)} AI 질문 시작 때 고정${c.firstBy ? ` · ${esc(byLabel(c.firstBy, r.groupName))}` : ''})</span>` : '<span class="muted">(AI 질문 전)</span>'}</p><p>${c.first ? nl(c.first) : '<span class="muted">—</span>'}</p></div>
+          <div><p class="cmp-h">AI와 대화한 뒤 고친 분석문 ${c._by ? `<span class="muted">(${esc(byLabel(c._by, r.groupName))})</span>` : ''}</p><p>${c.learned ? nl(c.learned) : '<span class="muted">—</span>'}</p></div>
+        </div>
+      </details>
+      <details>
+        <summary>선생님용 · AI 대화 기록 (${chat.filter((m) => m.role === 'user').length}번 질문)</summary>
+        <div class="chat-log teacher-log">${chat.map((m) => `<div class="msg msg-${m.role === 'ai' ? 'ai' : 'user'}"><span class="who">${m.role === 'ai' ? 'AI 도우미' : esc(m.by ? byLabel(m.by, r.groupName) : '모둠')}</span><p>${nl(m.text)}</p></div>`).join('') || '<p class="muted">대화 기록이 없어요.</p>'}</div>
+      </details>
+    </section>`;
 }
 
 // ── 대시보드 ──────────────────────────────────────────
@@ -1687,23 +2223,17 @@ function viewBoard() {
         </div>
         <div class="board-tools">
           <span class="live" data-live>연결 중…</span>
-          <a class="btn btn-primary" href="${lsGet(LS.current) ? '#/write' : '#/'}">${lsGet(LS.current) ? '보고서로 돌아가기' : '보고서 쓰기'}</a>
         </div>
       </div>
       <div class="cards" aria-live="polite"></div>
-      <div class="board-foot"><button class="btn btn-ghost btn-sm" type="button" data-del-all>보고서 모두 삭제 (선생님용)</button></div>
     </section>`);
   $app.append(el);
   const cards = el.querySelector('.cards');
   const live = el.querySelector('[data-live]');
-  el.querySelector('[data-del-all]').addEventListener('click', () => {
-    if (!boardData.length) { toast('삭제할 보고서가 없어요.'); return; }
-    askDelete(`이 기기 대시보드의 보고서 ${boardData.length}개를 모두 삭제할까요?`, boardData.map((r) => r.id));
-  });
 
   const paint = (list, fromCache) => {
     boardData = list.sort((x, y) => (x.groupSort ?? 999) - (y.groupSort ?? 999) || String(x.groupName).localeCompare(String(y.groupName), 'ko'));
-    live.textContent = '● 새 보고서를 10초마다 자동으로 불러와요';
+    live.textContent = '';
     live.classList.remove('off');
     if (!boardData.length) {
       cards.innerHTML = `<div class="empty card"><p>아직 올라온 보고서가 없어요.</p><p class="muted">모둠에서 ‘보고서 작성 완료!’를 누르면 여기에 카드가 생겨요.</p></div>`;
@@ -1738,16 +2268,17 @@ function openReport(id) {
     ${reportDoc(r)}
     <div class="modal-actions sticky-actions">
       <button class="btn btn-ghost" data-close>닫기</button>
-      <button class="btn btn-ghost" data-big>발표용 크게 보기</button>
+      <button class="btn btn-ghost" data-big>발표하기 (슬라이드)</button>
       <button class="btn btn-ghost" data-print>인쇄 · PDF로 저장</button>
       <button class="btn btn-primary" data-edit>이 보고서 수정하기</button>
       <button class="btn btn-danger" data-del>삭제</button>
     </div>`);
   $modal.dataset.reportId = id;
+  $modalBody.querySelector('.doc')?.after(h(teacherView(r)));
   $modalBody.querySelector('[data-del]').addEventListener('click', () => askDelete(`‘${r.groupName}’ 보고서를 삭제할까요?`, [r.id]));
   $modalBody.querySelector('[data-edit]').addEventListener('click', () => startEditing(r.id));
   $modalBody.querySelector('[data-print]').addEventListener('click', () => window.print());
-  bindBig();
+  bindBig(r);
 }
 
 // ── 보고서 삭제 (선생님 비밀번호) ─────────────────────
@@ -1780,24 +2311,167 @@ function askDelete(message, ids) {
     }
     if (ids.includes(lsGet(LS.current))) { lsSet(LS.current, null); if (report && ids.includes(report.id)) report = null; }
     closeModal(true);
-    toast(ids.length > 1 ? `보고서 ${ids.length}개를 삭제했어요.` : '보고서를 삭제했어요.');
+    toast('보고서를 삭제했어요.');
     route();
   });
 }
 
-function bindBig() {
+// ── 발표용: 가로 슬라이드 3장 (① 제목~탐구 방법 ② 탐구 결과 ③ 탐구 결론) ──
+function bindBig(r) {
   const b = $modalBody.querySelector('[data-big]');
   if (!b) return;
-  b.addEventListener('click', () => {
-    const on = $modal.classList.toggle('present');
-    b.textContent = on ? '보통 크기로' : '발표용 크게 보기';
-    if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  b.textContent = '발표하기 (슬라이드)';
+  b.addEventListener('click', () => openSlides(r || report));
+}
+
+// 슬라이드에 넣을 내용 묶음 만들기 (학생이 쓴 내용만, 빈 항목은 빼고)
+function slideParts(r) {
+  const a = r.answers || {};
+  const res = a.result || {};
+  const c = a.concl || {};
+  const has = (t) => t && String(t).trim();
+  const p = (t) => `<p>${nl(String(t).trim())}</p>`;
+  const by = (k) => (a[k]?._by ? `<span class="sl-by">작성자 ${esc(byLabel(a[k]._by, r.groupName))}</span>` : '');
+  const circled = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+  const steps = (a.method?.steps || '').split('\n').map((x) => x.trim().replace(/^([①-⑮]|\d+[.)])\s*/, '')).filter(Boolean);
+  const mats = [...(a.materials?.items || []), ...(a.materials?.extra?.trim() ? [a.materials.extra.trim()] : [])];
+  const plan = [];
+  if (has(a.topic?.text)) plan.push(`<h2>1. 탐구 주제 ${by('topic')}</h2>${p(a.topic.text)}`);
+  if (has(a.hypo?.text)) plan.push(`<h2>2. 탐구 가설 ${by('hypo')}</h2>${p(a.hypo.text)}`);
+  if (has(a.vars?.base) || has(a.vars?.new)) plan.push(`<h2>3. 다르게 할 조건 ${by('vars')}</h2><p><b>기본 실험:</b> ${esc(a.vars?.base || '—')}</p><p><b>탐구 실험:</b> ${esc(a.vars?.new || '—')}</p>`);
+  if (mats.length) plan.push(`<h2>4. 준비물 ${by('materials')}</h2>${p(mats.join(', '))}`);
+  steps.forEach((t, i) => plan.push(`${i === 0 ? `<h2>5. 탐구 방법 ${by('method')}</h2>` : ''}<p class="sl-step"><span class="stepn">${circled[i] || `${i + 1}.`}</span>${esc(t)}</p>`));
+  const figs = [];
+  [['base', '기본 실험'], ['new', '탐구 실험']].forEach(([k, cap]) => {
+    (res[k]?.graphs || []).forEach((src, i) => {
+      const cp = res[k]?.graphsCap?.[i]?.trim();
+      figs.push(`<figure><img src="${imgSrc(src)}" alt="${esc(cap)} 그래프" data-zoom /><figcaption><b>${esc(cap)}</b>${cp ? ` · ${esc(cp)}` : ''}</figcaption></figure>`);
+    });
   });
+  const result = [`<div class="sl-table">${resultTableHtml(r)}</div>`];
+  if (has(res.compare)) result.push(`<h2>결과 비교 ${by('result')}</h2>${p(res.compare)}`);
+  const concl = [];
+  if (c.match) concl.push(`<p class="sl-verdict">우리 모둠의 가설은 <b>${esc(c.match)}</b></p>`);
+  if (has(c.learned)) concl.push(`<h2>알게 된 점 ${by('concl')}</h2>${p(c.learned)}`);
+  if (has(c.aiSummary)) concl.push(`<h2>AI와 대화하며 알게 된 점</h2>${p(c.aiSummary)}`);
+  if (has(c.more)) concl.push(`<h2>더 알아봐야 할 점</h2>${p(c.more)}`);
+  return { title: esc(a.topic?.title || a.topic?.text || '(제목 없음)'), plan, figs, result, concl };
+}
+
+function openSlides(r) {
+  document.querySelector('.slides')?.remove();
+  const ov = h(`
+    <div class="slides" role="dialog" aria-label="발표 슬라이드">
+      <div class="sl-stage"></div>
+      <div class="sl-bar">
+        <button type="button" class="sl-btn" data-prev aria-label="이전">◀</button>
+        <span class="sl-page"></span>
+        <button type="button" class="sl-btn" data-next aria-label="다음">▶</button>
+        <button type="button" class="sl-btn sl-close" data-x>✕ 닫기</button>
+      </div>
+    </div>`);
+  document.body.append(ov);
+  const stage = ov.querySelector('.sl-stage');
+  const P = slideParts(r);
+  let slides = [];
+  let cur = 0;
+
+  // 글씨는 읽기 좋은 크기로 고정하고, 넘치면 다음 장으로 넘김 (장 수는 내용에 따라 달라짐)
+  function build() {
+    const W = Math.min(window.innerWidth, (window.innerHeight - 56) * 16 / 9);
+    const H = W * 9 / 16;
+    const FS = W / 34;
+    const MIN = W / 46;
+    stage.innerHTML = '';
+    slides = [];
+    const head = (sub) => `<header class="sl-head"><span class="sl-group">${esc(r.groupName || '')}</span><span class="sl-title">${P.title}</span><span class="sl-sub">${sub}</span></header>`;
+    const make = (headHtml) => {
+      const s = h(`<section class="slide"><div class="sl-in">${headHtml}<div class="sl-body"></div></div></section>`);
+      s.style.width = `${W}px`;
+      s.style.height = `${H}px`;
+      s.querySelector('.sl-in').style.fontSize = `${FS}px`;
+      stage.append(s);
+      slides.push(s);
+      return s;
+    };
+    const over = (s) => { const i = s.querySelector('.sl-in'); return i.scrollHeight > i.clientHeight + 1; };
+    const shrink = (s) => {
+      const i = s.querySelector('.sl-in');
+      let fs = FS;
+      while (over(s) && fs > MIN) { fs *= 0.95; i.style.fontSize = `${fs}px`; }
+    };
+    function flow(blocks, firstHead, nextHead) {
+      if (!blocks.length) return;
+      let s = make(firstHead);
+      let body = s.querySelector('.sl-body');
+      for (const html of blocks) {
+        const el = h(`<div class="sl-block">${html}</div>`);
+        body.append(el);
+        if (over(s) && body.children.length > 1) {
+          // 조금만 넘치면 글씨를 살짝(최대 15%) 줄여 같은 장에 담고, 그래도 안 되면 다음 장으로
+          const inn = s.querySelector('.sl-in');
+          const before = parseFloat(inn.style.fontSize);
+          let fs = before;
+          while (over(s) && fs > Math.max(FS * 0.85, MIN)) { fs *= 0.97; inn.style.fontSize = `${fs}px`; }
+          if (!over(s)) continue;
+          inn.style.fontSize = `${before}px`;
+          el.remove();
+          s = make(nextHead);
+          body = s.querySelector('.sl-body');
+          body.append(el);
+        }
+        if (over(s)) shrink(s);
+      }
+    }
+    // ① 제목 + 탐구 계획(주제~방법)
+    flow(P.plan.length ? P.plan : ['<p class="muted">아직 쓴 내용이 없어요.</p>'],
+      `<h1 class="sl-big">${P.title}</h1><p class="sl-meta">${esc(r.groupName || '')}</p>`,
+      head('탐구 계획'));
+    // ② 그래프 사진 (사진이 있을 때만, 한 장에 2장씩 크게)
+    for (let i = 0; i < P.figs.length; i += 2) {
+      const s = make(head('6. 탐구 결과 · 그래프'));
+      const pair = P.figs.slice(i, i + 2);
+      s.querySelector('.sl-body').innerHTML = `<div class="sl-figs n${pair.length}" style="height:${H * 0.68}px">${pair.join('')}</div>`;
+    }
+    // ③ 결과 표 + 결과 비교
+    flow(P.result, head('6. 탐구 결과'), head('6. 탐구 결과 (이어서)'));
+    // ④ 결론
+    flow(P.concl, head('7. 탐구 결론'), head('7. 탐구 결론 (이어서)'));
+    show(Math.min(cur, slides.length - 1));
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => { s.hidden = k !== cur; });
+    ov.querySelector('.sl-page').textContent = `${cur + 1} / ${slides.length}`;
+  }
+  function close() {
+    ov.remove();
+    window.removeEventListener('resize', onResize);
+    document.removeEventListener('keydown', onKey, true);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  function onKey(e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); show(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); e.stopPropagation(); show(cur - 1); }
+    else if (e.key === 'Escape' && !document.querySelector('.zoom')) { e.stopPropagation(); close(); }
+  }
+  let rt;
+  function onResize() { clearTimeout(rt); rt = setTimeout(build, 120); }
+  ov.querySelector('[data-prev]').addEventListener('click', () => show(cur - 1));
+  ov.querySelector('[data-next]').addEventListener('click', () => show(cur + 1));
+  ov.querySelector('[data-x]').addEventListener('click', close);
+  window.addEventListener('resize', onResize);
+  document.addEventListener('keydown', onKey, true);
+  // 모든 장을 재려면 잠깐 보이게 한 뒤 나눔
+  build();
+  if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().then(() => setTimeout(build, 200)).catch(() => {});
 }
 
 async function startEditing(id) {
-  try { await store.pull(id, CLASS); } catch { toast('보고서를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+  if (!getMe()) { closeModal(); toast('먼저 처음 화면에서 모둠과 번호를 써 주세요. 그다음 대시보드에서 다시 수정하기를 눌러요.'); go('#/'); return; }
+  let newId;
+  try { newId = await store.pull(id); } catch { toast('보고서를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+  id = newId;
   lsSet(LS.current, id);
   report = null;
   closeModal();
@@ -1838,8 +2512,8 @@ function boot() {
     cl.textContent = CLASS;
     cl.hidden = false;
   }
-  store = createSyncStore();
-  store.onSync = (st) => { syncState = st; renderStatus(); };
+  paintMe();
+  store = createGroupStore(CLASS);
   route();
 }
 
