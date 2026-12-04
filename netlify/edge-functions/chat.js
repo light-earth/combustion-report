@@ -1,5 +1,5 @@
 // AI 탐구 도우미 (Google Gemini) — POST /api/chat
-// Netlify 환경 변수: GEMINI_API_KEY (필수), GEMINI_MODEL (선택, 기본 gemini-flash-latest)
+// Netlify 환경 변수: GEMINI_API_KEY (필수), GEMINI_MODEL (선택, 기본 gemini-flash-lite-latest)
 // 학생 기기는 API 키를 볼 수 없고, 이 서버 코드만 Gemini에 연결합니다.
 
 const RULES = `너는 초등학교 6학년 과학 수업의 'AI 탐구 도우미'야. 학생 모둠이 촛불 연소 실험에서 산소(O₂)·이산화탄소(CO₂) 센서로 얻은 그래프와 측정값을 해석하고, 스스로 결론을 내리도록 돕는 역할이야.
@@ -65,52 +65,76 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 
-async function callGemini(key, model, body) {
+async function callGemini(key, model, body, signal) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const send = (b) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(b) });
+  const send = (b) => fetch(url, { method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(b) });
   let res = await send(body);
   // 새 형식(AQ.) 키가 머리글 방식으로 거절되면, 주소에 키를 붙이는 방식으로 한 번 더 시도
   if (res.status === 401 || res.status === 403) {
-    res = await fetch(`${url}?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    res = await fetch(`${url}?key=${encodeURIComponent(key)}`, { method: 'POST', signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   }
   // 모델이 생각 수준 설정을 지원하지 않으면 설정 없이 한 번 더 시도
   if (res.status === 400 && body.generationConfig) {
     const { generationConfig, ...rest } = body;
     res = await send(rest);
-    if (res.status === 401 || res.status === 403) res = await fetch(`${url}?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rest) });
+    if (res.status === 401 || res.status === 403) res = await fetch(`${url}?key=${encodeURIComponent(key)}`, { method: 'POST', signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify(rest) });
   }
   return res;
 }
 
-// 모델이 바쁘면(503 등) 잠깐 기다렸다 다시, 그래도 안 되면 더 가벼운 모델로 자동 전환
-const FALLBACK_MODEL = 'gemini-flash-lite-latest';
+// 모델 순서: 빠른 모델을 먼저 쓰고, 안 되면 다음 모델로. 한 번 묻는 데 최대 10초, 전체 30초 안에 끝냄
+const MODELS = () => [...new Set([
+  Netlify.env.get('GEMINI_MODEL') || 'gemini-flash-lite-latest',
+  Netlify.env.get('GEMINI_FALLBACK_MODEL') || 'gemini-flash-latest',
+  'gemini-2.5-flash-lite',
+])];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-async function askGemini(key, model, body) {
-  const models = [...new Set([model, Netlify.env.get('GEMINI_FALLBACK_MODEL') || FALLBACK_MODEL])];
-  let res;
-  for (const m of models) {
+async function askGemini(key, _model, body, log = []) {
+  const started = Date.now();
+  let res = null;
+  for (const m of MODELS()) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      res = await callGemini(key, m, body);
+      const left = 30000 - (Date.now() - started);
+      if (left < 3000) return res || { ok: false, status: 504, usedModel: m, json: async () => ({ error: { message: 'timeout' } }) };
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), Math.min(10000, left));
+      const t0 = Date.now();
+      try {
+        res = await callGemini(key, m, body, ctrl.signal);
+      } catch (e) {
+        res = { ok: false, status: 504, json: async () => ({ error: { message: String(e?.name === 'AbortError' ? 'timeout' : e) } }) };
+      } finally { clearTimeout(timer); }
       res.usedModel = m;
+      log.push({ model: m, status: res.status, ms: Date.now() - t0 });
       if (res.ok) return res;
-      if (![500, 503, 504].includes(res.status)) break; // 바빠서가 아니면 같은 모델로 다시 하지 않음
-      await wait(900);
+      if (![500, 503].includes(res.status)) break; // 시간 초과나 다른 오류면 바로 다음 모델로
+      await wait(600);
     }
-    if (![404, 500, 503, 504].includes(res.status)) return res; // 키 문제 등은 다른 모델로 바꿔도 같음
+    if ([401, 403].includes(res.status)) return res; // 키 문제는 모델을 바꿔도 같음
   }
   return res;
 }
 
 export default async (req) => {
+  try {
+    return await handle(req);
+  } catch (e) {
+    console.error('chat crashed', e);
+    return json({ ok: false, error: 'busy', detail: String(e).slice(0, 200) }, 429);
+  }
+};
+
+async function handle(req) {
   // 점검용: 브라우저에서 /api/chat?check=1 을 열면 키가 있는지, Gemini가 응답하는지 알려 줌 (키 자체는 보여 주지 않음)
   if (req.method === 'GET' && new URL(req.url).searchParams.has('check')) {
     const k = Netlify.env.get('GEMINI_API_KEY');
-    const m = Netlify.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
+    const m = MODELS()[0];
     if (!k) return json({ ok: false, hasKey: false, model: m, hint: 'Netlify 환경 변수 GEMINI_API_KEY가 없어요(또는 키를 넣은 뒤 다시 배포하지 않았어요).' });
-    const r = await askGemini(k, m, { contents: [{ role: 'user', parts: [{ text: '한 단어로 인사해 줘.' }] }] });
+    const tries = [];
+    const r = await askGemini(k, m, { contents: [{ role: 'user', parts: [{ text: '한 단어로 인사해 줘.' }] }] }, tries);
     const d = await r.json().catch(() => null);
     const text = (d?.candidates?.[0]?.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join('').slice(0, 50);
-    return json({ ok: r.ok && !!text, hasKey: true, keyPrefix: k.slice(0, 3), model: m, usedModel: r.usedModel, geminiStatus: r.status, reply: text || null, error: d?.error?.message?.slice(0, 300) || null });
+    return json({ ok: r.ok && !!text, hasKey: true, keyPrefix: k.slice(0, 3), model: m, usedModel: r.usedModel, geminiStatus: r.status, tries, reply: text || null, error: d?.error?.message?.slice(0, 300) || null });
   }
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   const key = Netlify.env.get('GEMINI_API_KEY');
@@ -145,7 +169,7 @@ export default async (req) => {
   const res = await askGemini(key, model, {
     systemInstruction: { parts: [{ text: RULES }] },
     contents,
-    generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: 'low' } },
+    generationConfig: { maxOutputTokens: 1024 },
     // 욕설·혐오·성적 내용은 가장 엄격하게 막고, '위험 내용'은 촛불(불) 실험 대화가 막히지 않도록 한 단계 낮춤
     safetySettings: [
       { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_LOW_AND_ABOVE' },
@@ -170,6 +194,6 @@ export default async (req) => {
       : '그 이야기는 도와줄 수 없어요. 다시 우리 실험 이야기로 돌아가 볼게요. 그래프에서 산소 농도는 어떻게 변했나요?' });
   }
   return json({ ok: true, text });
-};
+}
 
 export const config = { path: '/api/chat' };
