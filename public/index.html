@@ -1055,10 +1055,19 @@ function createGroupStore(classCode) {
       let r = all[id] || blank(g);
       try {
         const remote = (await get({ group: g })).report;
+        // 이 기기에만 있고 서버에 없는 항목·대화를 찾아 두었다가 다시 올림 (서버 저장 실패 복구용)
+        const localChat = r.answers?.concl?.chat || [];
+        const remoteIds = new Set((remote?.answers?.concl?.chat || []).map((m) => m.id));
+        const push = {
+          missing: QUESTIONS.map((q) => q.id).filter((q) => r.answers?.[q]?._by && !remote?.sectionsAt?.[q]),
+          chat: localChat.filter((m) => m.id && !remoteIds.has(m.id)),
+          submit: r.status === 'submitted' && remote?.status !== 'submitted',
+        };
         if (remote) {
-          r = { ...r, ...remote, progress: r.progress || 1, answers: { ...r.answers }, sectionsAt: { ...(r.sectionsAt || {}) } };
-          api.mergeInto(r, remote, new Set());
+          r = { ...r, ...remote, status: r.status === 'submitted' ? 'submitted' : remote.status, progress: r.progress || 1, answers: { ...r.answers }, sectionsAt: { ...(r.sectionsAt || {}) } };
+          api.mergeInto(r, remote, new Set(push.missing));
         }
+        r._push = push;
       } catch { /* 오프라인이면 이 기기 복사본으로 */ }
       all[id] = r;
       write(all);
@@ -1097,7 +1106,7 @@ function createGroupStore(classCode) {
     remember(r) {
       const all = read();
       const copy = clone(r);
-      delete copy._update; delete copy._next;
+      delete copy._update; delete copy._next; delete copy._push; delete copy._paintWriting;
       all[r.id] = copy;
       write(all);
     },
@@ -1814,6 +1823,19 @@ async function viewWrite() {
     const sec = e.target.closest('.q');
     if (sec) signal(QUESTIONS[Number(sec.dataset.index)]?.id);
   });
+
+  // 이 기기에만 남아 있던 내용을 서버로 다시 올림
+  const push = report._push;
+  delete report._push;
+  if (push && (push.missing.length || push.chat.length || push.submit)) {
+    (async () => {
+      push.missing.forEach((q) => dirty.add(q));
+      await flushAll();
+      for (let i = 0; i < push.chat.length; i += 10) await store.addChat(report.id, push.chat.slice(i, i + 10)).catch(() => {});
+      if (push.submit) await track(store.submit(report.id, {}, report)).catch(() => {});
+      if (push.missing.length || push.chat.length) toast('이 크롬북에 있던 내용을 모둠 보고서에 다시 올렸어요.');
+    })();
+  }
 
   clearInterval(teamTimer);
   teamTimer = setInterval(pullTeam, 8000);
