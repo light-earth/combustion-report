@@ -6,6 +6,9 @@
   <title>연소 탐구 보고서</title>
   <meta name="description" content="연소 과정에서 산소와 이산화탄소는 어떻게 변할까? — 모둠 탐구 보고서와 대시보드" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c3 6 8 9 8 16a8 8 0 0 1-16 0c0-4 2-6 4-9 0 3 1 5 3 6-1-5 0-9 1-13z' fill='%23e8743b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
 :root {
   --bg: #f5f3ef;
@@ -530,6 +533,202 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
 .sl-table .table-scroll { overflow: visible; }
 .doc-figs:empty { display: none; }
 
+/* ════════════════════════════════════════════════════════════
+   디자인: '센서 실험실' — 남색 실험대, 산소는 파랑, 이산화탄소는 주황.
+   모눈종이 바탕, 두 기체 색이 화면 전체에서 같은 뜻으로 쓰임.
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --navy: #14213d;
+  --navy-2: #24355c;
+  --o2: #2a6fdb;
+  --o2-soft: #e8f0fd;
+  --co2: #d9821b;
+  --co2-ink: #a85f0c;
+  --co2-soft: #fdf1e2;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #16203a;
+  --ink-2: #44506a;
+  --muted: #6a7488;
+  --line: #dfe5ee;
+  --accent: #2a6fdb;
+  --accent-soft: #e8f0fd;
+  --flame: #e4572e;
+  --flame-soft: #fdebe5;
+  --radius: 12px;
+  --shadow: 0 1px 0 rgba(20,33,61,.04), 0 6px 18px -8px rgba(20,33,61,.14);
+  --font: "IBM Plex Sans KR", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(42,111,219,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42,111,219,.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  letter-spacing: -.005em;
+}
+h1, h2, h3 { letter-spacing: -.02em; }
+
+/* 위쪽 막대: 남색 실험대 */
+.topbar { background: var(--navy); border-bottom: 0; color: #fff; backdrop-filter: none; padding-block: .55rem; }
+.brand { color: #fff; }
+.brand svg { fill: #ff9a4d; }
+.back-btn { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.22); }
+.back-btn:hover { background: rgba(255,255,255,.18); }
+.class-label { background: rgba(255,255,255,.1); color: #dfe6f3; border-color: rgba(255,255,255,.2); }
+.me-label { background: #fff; color: var(--navy); }
+.topbar .btn-ghost { color: #fff; border-color: rgba(255,255,255,.3); }
+.topbar .btn-ghost:hover { background: rgba(255,255,255,.12); }
+.save-status.ok { background: #1f7a4d; color: #fff; }
+.save-status.saving { background: #2a6fdb; color: #fff; }
+.save-status.offline { background: #f3c56b; color: #4a2f00; }
+.save-status.error { background: #e05a4f; color: #fff; }
+
+/* 버튼 */
+.btn-primary { background: var(--navy); }
+.btn-primary:hover { background: var(--navy-2); }
+.btn { border-radius: 10px; }
+.input { background: #fff; border-color: #d3dbe7; border-radius: 10px; }
+.input:focus { border-color: var(--o2); box-shadow: 0 0 0 3px var(--o2-soft); }
+:focus-visible { outline-color: #f6a019; }
+
+/* ── 시작 화면 ── */
+.app:has(.start) { max-width: 1080px; }
+.start { gap: 1.6rem; padding-top: clamp(.5rem, 3vw, 2rem); }
+.start-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.start-kicker { margin: 0 0 .7rem; font-size: 15px; font-weight: 600; color: var(--o2); }
+.start-title { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.18; color: var(--navy); font-weight: 700; text-wrap: balance; }
+.start-lead { margin: 1rem 0 0; color: var(--ink-2); font-size: 18px; max-width: 34em; }
+.hero-art { width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(20,33,61,.12)); }
+.start-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1rem; align-items: start; }
+.ask { border-top: 4px solid var(--navy); }
+.ask-label { color: var(--navy); }
+.resume { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--o2); }
+.start-foot a { font-weight: 600; color: var(--navy); }
+@media (max-width: 760px) {
+  .start-hero { grid-template-columns: 1fr; }
+  .hero-art { max-width: 460px; justify-self: center; }
+}
+/* 하나뿐인 움직임: 처음 볼 때 그래프 선이 그려짐 + 불꽃이 살짝 흔들림 */
+.hero-art .line { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 1.6s .3s ease-out forwards; }
+.hero-art .line.co2 { animation-delay: .55s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.hero-art .flame { transform-origin: 153px 226px; animation: flicker 2.4s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { transform: scale(1, 1); } 40% { transform: scale(.94, 1.06); } 70% { transform: scale(1.04, .96); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .line { animation: none; stroke-dashoffset: 0; }
+  .hero-art .flame { animation: none; }
+}
+
+/* ── 작성 화면 ── */
+.write-head { background: var(--navy); color: #fff; border-radius: 14px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+.write-head .eyebrow { color: #9fc0f5; }
+.write-title { color: #fff; }
+.progress-bar { background: rgba(255,255,255,.16); }
+.progress-bar span { background: linear-gradient(90deg, var(--o2), #6fb1ff); }
+.progress-text { color: #dfe6f3; }
+.jump { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .6rem .7rem; box-shadow: var(--shadow); }
+.jump-label { color: var(--navy); }
+.jump-btn { display: inline-flex; align-items: center; gap: .3rem; border-color: #d6deea; }
+.jump-btn .ic { width: 17px; height: 17px; color: var(--navy); }
+.jump-btn b { color: var(--o2); }
+.jump-btn.done { background: #e7f4ec; border-color: #b9dcc7; }
+
+.ic { width: 22px; height: 22px; flex: none; }
+.ic .ic-o2 { stroke: var(--o2); }
+.ic .ic-co2 { stroke: var(--co2); }
+.q { border-radius: 14px; border-color: var(--line); }
+.q.open { border-color: #b8cdf0; box-shadow: 0 0 0 3px var(--o2-soft), var(--shadow); }
+.q.open .q-body { border-top: 4px solid var(--navy); }
+.q-num { background: var(--navy); color: #fff; }
+.q-ic { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--o2-soft); color: var(--navy); flex: none; }
+.q-summary .q-ic { width: 32px; height: 32px; }
+.q-head h2 { color: var(--navy); }
+.q.incomplete .q-summary .q-num { background: #f3c56b; color: #4a2f00; }
+.guide-info { background: var(--o2-soft); border-color: var(--o2); color: #183a6e; }
+
+/* 센서값: 산소는 파랑, 이산화탄소는 주황 */
+.measure { background: #f7f9fc; }
+.measure[data-key^="o2"] { background: var(--o2-soft); border-color: #c9dbf8; border-left: 5px solid var(--o2); }
+.measure[data-key^="co2"] { background: var(--co2-soft); border-color: #f2d6b2; border-left: 5px solid var(--co2); }
+.measure[data-key^="o2"] .unit-tag { background: var(--o2); color: #fff; }
+.measure[data-key^="co2"] .unit-tag { background: var(--co2); color: #fff; }
+.measure[data-key="sec"] { border-left: 5px solid var(--navy); }
+.measure.is-missing { background: var(--warn-soft) !important; }
+.exp-group { border-color: var(--line); background: #fff; }
+.exp-group legend { color: var(--navy); }
+.choice[aria-checked="true"], .choice[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); }
+
+.rtable thead th { background: var(--navy); color: #fff; }
+.rtable tbody th { background: #f2f5fa; color: var(--navy); }
+
+.aichat { background: linear-gradient(180deg, #f2f7ff, #fff 60%); border-color: #c9dbf8; }
+.msg-user { background: var(--navy); }
+.msg-ai .who { color: var(--o2); }
+
+.finish { border: 2px solid var(--navy); }
+.btn-finish { background: var(--flame); }
+.btn-finish:hover { background: #c9441f; }
+
+/* ── 대시보드 ── */
+.board-head { background: var(--navy); color: #fff; border-radius: 16px; padding: 1.3rem 1.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+.board-head h1 { color: #fff; }
+.board-head .eyebrow { color: #9fc0f5; }
+.board-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: rgba(255,255,255,.1); color: #fff; }
+.board-mark .ic { width: 32px; height: 32px; }
+.board-mark .ic .ic-o2 { stroke: #7fb0ff; }
+.board-mark .ic .ic-co2 { stroke: #ffb35c; }
+.live { color: #f3c56b; }
+.report-card { border-top: 0; border-radius: 14px; }
+.report-card:hover { box-shadow: 0 10px 28px -10px rgba(20,33,61,.3); }
+.rc-group { background: var(--navy); color: #fff; }
+.rc-title { color: var(--navy); }
+.rc-thumb { background: #f7f9fc; }
+@media (max-width: 600px) { .board-head { grid-template-columns: 1fr; } .board-mark { display: none; } }
+
+/* ── 보고서 문서·슬라이드 ── */
+.doc-title { border-bottom-color: var(--navy); color: var(--navy); }
+.doc h2 { color: var(--navy); }
+.doc-group { background: var(--navy); color: #fff; }
+.slide::before { background: linear-gradient(180deg, var(--o2), var(--co2)); width: .7%; }
+.sl-big { color: var(--navy); border-bottom-color: var(--navy); }
+.sl-in h2 { color: var(--o2); }
+.sl-sub { color: var(--navy); }
+.sl-group { background: var(--navy); color: #fff; }
+.sl-verdict b { background: var(--navy); }
+.sl-table .rtable thead th { background: var(--navy); color: #fff; }
+
+/* 친구가 작성 중 */
+.q-live { font-size: 13px; font-weight: 700; color: #7a4a00; background: #ffe9b8; border-radius: 99px; padding: .15rem .6rem; white-space: nowrap; animation: livepulse 2s ease-in-out infinite; }
+.q-summary .q-live { margin-left: .4rem; }
+@keyframes livepulse { 50% { background: #fff4d6; } }
+@media (prefers-reduced-motion: reduce) { .q-live { animation: none; } }
+.ask-writing { text-align: center; padding: .4rem 0; }
+.ask-writing h2 { padding: 0; color: var(--navy); }
+.ask-writing p { color: var(--ink-2); }
+.aw-ic { width: 64px; height: 64px; margin: .2rem auto .8rem; border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #ffe9b8; }
+.ask-writing .modal-actions { justify-content: center; }
+/* 페이지 전체에 생기던 포커스 테두리 없애기 */
+.app:focus, .app:focus-visible { outline: none; }
+/* 빈 대시보드 */
+.empty { padding: 2rem 1rem; }
+.empty .empty-art { width: 120px; height: auto; margin: 0 auto .6rem; display: block; opacity: .9; }
+
+/* 반 고르기 */
+.class-pick { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: 0 0 1rem; padding: .6rem .8rem; background: var(--o2-soft); border-radius: 10px; }
+.class-pick .school { font-weight: 700; color: var(--navy); font-size: 19px; }
+.class-select { width: auto; min-width: 130px; font-size: 19px; font-weight: 700; color: var(--navy); min-height: 48px; padding: .4rem .8rem; cursor: pointer; }
+.board-class { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.board-class-select { font: inherit; font-weight: 700; color: var(--navy); background: #fff; border: 0; border-radius: 8px; padding: .25rem .5rem; min-height: 34px; cursor: pointer; }
+.board-foot { margin-top: 2rem; text-align: right; }
+.board-foot .btn { color: var(--muted); font-size: 14px; }
+.tm-form { display: grid; gap: .8rem; margin-top: .8rem; }
+.tm-row { display: grid; grid-template-columns: 6em minmax(0, 1fr); align-items: center; gap: .6rem; font-weight: 700; color: var(--navy); }
+.tm-class { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.tm-class .input { width: auto; min-width: 120px; }
+.tm-pw { max-width: 220px; }
+@media (max-width: 520px) { .tm-row { grid-template-columns: 1fr; } }
+
 @media print {
   body { background: #fff; }
   body > *:not(#modal) { display: none !important; }
@@ -660,7 +859,7 @@ const QUESTIONS = [
     title: '탐구 결론',
     lead: '① 먼저 우리 모둠의 <b>처음 분석문</b>을 써요. ② <b>AI 탐구 도우미</b>에게 질문하며 그래프를 다시 해석해요. ③ 대화한 뒤 <b>숫자를 근거로</b> 분석문을 고쳐 써요.',
     fields: [
-      { key: 'first', type: 'textarea', label: '처음 분석문 (AI와 대화하기 전에 써요)', required: true, rows: 3, exampleFn: learnedExample,
+      { key: 'first', type: 'textarea', label: '처음 분석문 (AI에게 질문하기 전에 써요)', rows: 3, exampleFn: learnedExample,
         lockIf: (a) => !!a.firstLockedAt, lockNote: '🔒 AI에게 질문을 시작해서 처음 분석문은 이대로 저장되었어요. 고칠 내용은 아래 ‘AI와 대화한 뒤 고친 분석문’에 써요.' },
       { key: 'chat', type: 'aichat', label: 'AI 탐구 도우미와 그래프 해석하기' },
       { key: 'aiSummary', type: 'textarea', label: 'AI와 대화하며 알게 된 점', rows: 2, noExample: true },
@@ -944,6 +1143,11 @@ function createGroupStore(classCode) {
       if (all[id]) { all[id].status = 'submitted'; write(all); }
     },
 
+    /** '지금 이 항목을 쓰는 중' 신호 보내기 */
+    async presence(id, qid, by) {
+      try { await post({ action: 'presence', group: groupOf(id), qid, by }); } catch { /* 신호는 실패해도 괜찮음 */ }
+    },
+
     /** AI 대화 메시지 보내기(모둠원 모두에게 보임) */
     async addChat(id, messages) {
       const { chat } = await post({ action: 'chat', group: groupOf(id), messages });
@@ -982,6 +1186,13 @@ function createGroupStore(classCode) {
       return api.openGroup(lg);
     },
 
+    async renameClass(from, to, password) {
+      return post({ action: 'renameClass', from, to, password });
+    },
+    async renameGroup(from, to, password) {
+      return post({ action: 'renameGroup', from, to, password });
+    },
+
     async remove(ids, password) {
       await post({ action: 'delete', ids: ids.slice(0, 1), password });
       const all = read();
@@ -995,9 +1206,24 @@ function createGroupStore(classCode) {
 
 const params = new URLSearchParams(location.search);
 // 수업(반) 코드: 링크에 ?class=6-1 처럼 붙이면 그 반 보고서끼리만 대시보드에 모입니다.
-const CLASS = (params.get('class') || '').trim().slice(0, 40);
+// 반: 학교·학년은 고정(신길초 6학년), 반만 고름. 링크의 ?class= 가 있으면 그것을 씀
+const SCHOOL = '신길초 6학년';
+const CLASS_COUNT = 12;
+const classCode = (n) => `신길초6-${n}`;
+function classLabel(code) {
+  const m = /^신길초6-(\d+)$/.exec(code || '');
+  if (m) return `${SCHOOL} ${m[1]}반`;
+  return code ? code : '반 미지정';
+}
+function classOptions(selected, withUnassigned) {
+  let o = selected || withUnassigned ? '' : '<option value="" selected disabled>반 고르기</option>';
+  for (let n = 1; n <= CLASS_COUNT; n++) o += `<option value="${classCode(n)}"${selected === classCode(n) ? ' selected' : ''}>${n}반</option>`;
+  if (withUnassigned) o += `<option value=""${!selected ? ' selected' : ''}>반 미지정 (예전 보고서)</option>`;
+  return o;
+}
+let CLASS = (params.get('class') || (() => { try { return localStorage.getItem('cr.class') || ''; } catch { return ''; } })()).trim().slice(0, 40);
 const LS = {
-  current: `cr.current.${CLASS}`,
+  get current() { return `cr.current.${CLASS}`; },
   key: (id) => `cr.key.${id}`,
   claims: 'cr.claims',
 };
@@ -1025,6 +1251,67 @@ function lsSet(k, v) { try { v === null ? localStorage.removeItem(k) : localStor
 function claims() { try { return JSON.parse(lsGet(LS.claims) || '[]'); } catch { return []; } }
 function addClaim(id) { const c = new Set(claims()); c.add(id); lsSet(LS.claims, JSON.stringify([...c])); }
 function canEdit(r) { return !!r; }
+// ── 그림: 항목 아이콘과 실험 장면 ─────────────────────
+const ICON_PATHS = {
+  group: '<circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><path d="M14.5 14.6c.6-.3 1.3-.5 2-.5 2.1 0 3.8 1.5 4.3 4"/>',
+  topic: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/><path d="M10.5 8v3.2M10.5 13.4v.1"/>',
+  hypo: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  vars: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  materials: '<path d="M9.5 3h5M10.5 3v6.2L5.4 18.3A1.8 1.8 0 0 0 7 21h10a1.8 1.8 0 0 0 1.6-2.7L13.5 9.2V3"/><path d="M7.6 15h8.8"/>',
+  method: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 1.8-2M4 11.5l1 1 1.8-2M4 17.5l1 1 1.8-2"/>',
+  result: '<path d="M4 4v16h16"/><path d="M7 7c3 1 5 5 12 7" class="ic-o2"/><path d="M7 16c4-.5 7-5 12-9" class="ic-co2"/>',
+  concl: '<path d="M5 12.5l4.2 4.2L19 7"/><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" opacity=".35"/>',
+};
+function icon(id, cls = '') {
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[id] || ''}</svg>`;
+}
+
+// 바이오챔버 속 촛불과 두 센서, 그리고 산소↓ 이산화탄소↑ 그래프
+const HERO_ART = `
+<svg class="hero-art" viewBox="0 0 440 340" role="img" aria-label="바이오챔버 안에서 촛불이 타고, 산소 센서와 이산화탄소 센서가 농도를 재는 장면">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#cfe0fb" stop-opacity=".55"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".25"/><stop offset="1" stop-color="#b9cff5" stop-opacity=".5"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e4572e"/><stop offset=".55" stop-color="#f6a019"/><stop offset="1" stop-color="#ffe7a3"/></linearGradient>
+  </defs>
+  <!-- 실험대 -->
+  <rect x="18" y="268" width="270" height="12" rx="3" fill="#14213d" opacity=".9"/>
+  <rect x="18" y="280" width="270" height="6" rx="2" fill="#14213d" opacity=".25"/>
+  <!-- 센서 (위에서 꽂힘) -->
+  <g class="probe">
+    <rect x="98" y="18" width="22" height="70" rx="6" fill="#2a6fdb"/>
+    <rect x="103" y="86" width="12" height="70" rx="5" fill="#9fb7dd"/>
+    <text x="109" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" transform="rotate(-90 109 54)">O₂</text>
+  </g>
+  <g class="probe">
+    <rect x="186" y="18" width="22" height="70" rx="6" fill="#d9821b"/>
+    <rect x="191" y="86" width="12" height="70" rx="5" fill="#e9c08c"/>
+    <text x="197" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" transform="rotate(-90 197 54)">CO₂</text>
+  </g>
+  <!-- 바이오챔버 (유리 통) -->
+  <path d="M58 268V124c0-20 16-34 36-34h118c20 0 36 14 36 34v144" fill="url(#glass)" stroke="#5f7fb5" stroke-width="2.5"/>
+  <path d="M74 250V132c0-12 9-22 22-24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <rect x="50" y="84" width="206" height="12" rx="4" fill="#14213d"/>
+  <!-- 촛불 -->
+  <circle cx="153" cy="214" r="44" fill="url(#glow)" class="glow"/>
+  <path class="flame" d="M153 196c-6 9-9 15-9 21a9 9 0 0 0 18 0c0-6-3-12-9-21z" fill="url(#flame)"/>
+  <rect x="152" y="224" width="2" height="9" fill="#333"/>
+  <ellipse cx="153" cy="233" rx="26" ry="6" fill="#f4f6fb" stroke="#c7d0de"/>
+  <path d="M127 233v22c0 3 12 6 26 6s26-3 26-6v-22" fill="#eef2f8" stroke="#c7d0de"/>
+  <path d="M127 245c0 3 12 6 26 6s26-3 26-6" fill="none" stroke="#c0c9d6" stroke-width="5"/>
+  <!-- 데이터 화면 -->
+  <g transform="translate(262 150)">
+    <rect width="166" height="128" rx="12" fill="#fff" stroke="#d6deeb"/>
+    <rect width="166" height="128" rx="12" fill="none" stroke="#14213d" stroke-opacity=".06" stroke-width="6"/>
+    <path d="M22 18v86h128" fill="none" stroke="#8a97ad" stroke-width="1.5"/>
+    <path d="M22 40h128M22 62h128M22 84h128" stroke="#e7ecf4"/>
+    <path class="line o2" d="M24 30c26 4 42 14 62 26s38 20 62 24" fill="none" stroke="#2a6fdb" stroke-width="3.5" stroke-linecap="round"/>
+    <path class="line co2" d="M24 98c24-2 42-10 62-26s38-34 62-42" fill="none" stroke="#e08a1e" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="148" cy="80" r="4.5" fill="#2a6fdb"/><circle cx="148" cy="30" r="4.5" fill="#e08a1e"/>
+  </g>
+  <path d="M248 200c6 0 10-2 14-6" fill="none" stroke="#8a97ad" stroke-width="1.5" stroke-dasharray="3 4"/>
+</svg>`;
+
 // ── 나(모둠·번호·이름) ───────────────────────────────
 function getMe() { try { return JSON.parse(lsGet('cr.me') || 'null'); } catch { return null; } }
 function setMe(me) { lsSet('cr.me', JSON.stringify(me)); paintMe(); }
@@ -1173,6 +1460,7 @@ function updateBack(hash) {
 }
 
 let teamTimer = null;
+let writingNow = {};
 const typedAt = {};
 async function route() {
   closeModal();
@@ -1202,8 +1490,15 @@ async function viewStart() {
   $app.innerHTML = '';
   const el = h(`
     <section class="start">
-      <p class="eyebrow">6학년 과학 · 연소와 소화</p>
-      <h1 class="start-title">연소 과정에서 산소와 이산화탄소는 어떻게 변할까?</h1>
+      <div class="start-hero">
+        <div class="start-copy">
+          <p class="start-kicker">6학년 과학 · 연소 탐구 보고서</p>
+          <h1 class="start-title">연소 과정에서 산소와 이산화탄소는 어떻게 변할까?</h1>
+          <p class="start-lead">센서로 잰 값을 근거로 모둠이 함께 보고서를 쓰고, AI 탐구 도우미와 그래프를 해석해 결론을 내려요.</p>
+        </div>
+        ${HERO_ART}
+      </div>
+      <div class="start-forms">
       ${current ? `
         <div class="resume card">
           <p><b>${esc(current.groupName)}</b> 모둠 보고서를 쓰고 있었어요.${getMe() ? ` <span class="muted">(나: ${esc(meLabel())})</span>` : ''}</p>
@@ -1211,19 +1506,24 @@ async function viewStart() {
           <button class="btn btn-primary btn-lg" data-resume>이어서 쓰기</button>
         </div>` : ''}
       <form class="ask card" novalidate>
+        <div class="class-pick">
+          <span class="school">${SCHOOL}</span>
+          <select id="class-select" class="input class-select" aria-label="반 고르기" required>${classOptions(/^신길초6-\d+$/.test(CLASS) ? CLASS : '', false)}</select>
+        </div>
         <p class="ask-label">몇 모둠 몇 번인가요?</p>
         <div class="ask-row who-row">
-          <label class="who-field"><input id="group-input" class="input input-xl group-in" maxlength="10" autocomplete="off" placeholder="3" required /><span>모둠</span></label>
+          <label class="who-field"><input id="group-input" class="input input-xl group-in" maxlength="10" autocomplete="off" required /><span>모둠</span></label>
           <label class="who-field"><input id="no-input" class="input input-xl" type="number" inputmode="numeric" min="1" max="40" autocomplete="off" required /><span>번</span></label>
         </div>
-        <label class="who-name">이름 <span class="opt">(선택)</span>
+        <label class="who-name"><span>이름 <span class="opt">(선택)</span></span>
           <input id="name-input" class="input" maxlength="10" autocomplete="off" placeholder="쓰지 않아도 돼요" />
         </label>
         <button class="btn btn-primary btn-lg ask-go" type="submit">시작하기</button>
         <p class="hint">같은 모둠은 <b>하나의 보고서</b>를 함께 써요. 각자 맡은 항목을 쓰면 자동으로 합쳐지고, 항목마다 <b>작성자</b>(예: 2번 민지)가 표시돼요.</p>
         <p class="form-error" hidden></p>
       </form>
-      <p class="start-foot"><a href="#/board">완성한 보고서 대시보드 보기 →</a></p>
+      </div>
+      <p class="start-foot"><a href="#/board">완성한 보고서 대시보드 보기</a></p>
     </section>`);
   $app.append(el);
 
@@ -1238,10 +1538,22 @@ async function viewStart() {
   const err = el.querySelector('.form-error');
   const me = getMe();
   if (me) { input.value = me.g; noInput.value = me.no; nameInput.value = me.name || ''; }
+  const classSel = el.querySelector('#class-select');
+  classSel.addEventListener('change', () => {
+    const keep = { g: input.value, no: noInput.value, name: nameInput.value };
+    setClass(classSel.value);
+    route().then(() => {
+      document.querySelector('#group-input').value = keep.g;
+      document.querySelector('#no-input').value = keep.no;
+      document.querySelector('#name-input').value = keep.name;
+    });
+  });
   if (!current) input.focus();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!classSel.value) { err.textContent = '먼저 우리 반을 골라 주세요.'; err.hidden = false; classSel.focus(); return; }
+    if (classSel.value !== CLASS) setClass(classSel.value);
     const g = groupKeyOf(input.value);
     const no = parseInt(noInput.value, 10);
     if (!g) { err.textContent = '모둠을 써 주세요. (예: 3, 사랑)'; err.hidden = false; input.focus(); return; }
@@ -1312,7 +1624,7 @@ async function viewWrite() {
   const jump = h(`
     <nav class="jump" aria-label="항목 바로 가기">
       <span class="jump-label">맡은 항목 바로 가기</span>
-      ${QUESTIONS.map((q, i) => `<button type="button" class="jump-btn" data-i="${i}"><b>${i + 1}</b> ${esc(q.title)}</button>`).join('')}
+      ${QUESTIONS.map((q, i) => `<button type="button" class="jump-btn" data-i="${i}">${icon(q.id)}<b>${i + 1}</b> ${esc(q.title)}</button>`).join('')}
     </nav>`);
   wrap.append(jump);
   jump.querySelectorAll('.jump-btn').forEach((b) => b.addEventListener('click', () => jumpTo(Number(b.dataset.i))));
@@ -1398,6 +1710,7 @@ async function viewWrite() {
     old.el.replaceWith(s.el);
     sections[i] = s;
     s.setOpen(wasOpen);
+    report._paintWriting?.();
   }
   function busyQids() {
     const b = new Set([...dirty, ...savingQ]);
@@ -1412,6 +1725,10 @@ async function viewWrite() {
     let remote;
     try { remote = await store.fetchGroup(report.id); } catch { return; }
     if (!remote || !report) return;
+    writingNow = {};
+    const got = Date.now();
+    for (const [q, w] of Object.entries(remote.writing || {})) writingNow[q] = { by: w.by, since: got - (w.ago || 0) };
+    paintWriting();
     const { changed, chatAdded } = store.mergeInto(report, remote, busyQids());
     if (!changed.length && !chatAdded) return;
     // 다른 모둠원이 더 뒤 항목까지 썼다면 그 항목도 보여 줌
@@ -1437,15 +1754,83 @@ async function viewWrite() {
     updateProgress();
     store.remember(report);
   }
+  // ── '친구가 작성 중' 표시와 확인 ──
+  const isMe = (b) => b && getMe() && String(b.g) === String(getMe().g) && Number(b.no) === Number(getMe().no);
+  function othersWriting(qid) {
+    const w = writingNow[qid];
+    return w && !isMe(w.by) && Date.now() - w.since < 40000 ? w : null;
+  }
+  function paintWriting() {
+    sections.forEach((sec, i) => {
+      const w = othersWriting(QUESTIONS[i].id);
+      sec.el.querySelectorAll('.q-live').forEach((b) => {
+        b.hidden = !w;
+        if (w) b.textContent = `✏️ ${byLabel(w.by, report.groupName)} 작성 중`;
+      });
+    });
+  }
+  report._paintWriting = paintWriting;
+  let lastSignal = {};
+  function signal(qid) {
+    if (Date.now() - (lastSignal[qid] || 0) < 10000) return;
+    lastSignal[qid] = Date.now();
+    store.presence(report.id, qid, stamp());
+  }
+  const okToWrite = {};
+  list.addEventListener('focusin', (e) => {
+    const sec = e.target.closest('.q');
+    if (!sec || !e.target.closest('.q-body')) return;
+    const qid = QUESTIONS[Number(sec.dataset.index)]?.id;
+    if (!qid) return;
+    const w = othersWriting(qid);
+    if (w && Date.now() - (okToWrite[qid] || 0) > 60000) {
+      const target = e.target;
+      openModal(`
+        <div class="ask-writing">
+          <div class="aw-ic">✏️</div>
+          <h2 id="modal-title">${esc(byLabel(w.by, report.groupName))} 친구가 작성 중입니다.</h2>
+          <p>‘${esc(QUESTIONS[Number(sec.dataset.index)].title)}’ 항목이에요. 같은 항목을 함께 고치면 나중에 저장한 내용만 남을 수 있어요. 그래도 작성하시겠습니까?</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-no>다른 항목을 쓸게요</button>
+            <button class="btn btn-primary" type="button" data-yes>그래도 작성하기</button>
+          </div>
+        </div>`);
+      $modalBody.querySelector('[data-yes]').addEventListener('click', () => {
+        okToWrite[qid] = Date.now();
+        signal(qid);
+        closeModal(true);
+        target.focus();
+      });
+      $modalBody.querySelector('[data-no]').addEventListener('click', () => {
+        lastFocus = null;
+        closeModal(true);
+        target.blur();
+      });
+      return;
+    }
+    signal(qid);
+  });
+  list.addEventListener('input', (e) => {
+    const sec = e.target.closest('.q');
+    if (sec) signal(QUESTIONS[Number(sec.dataset.index)]?.id);
+  });
+
   clearInterval(teamTimer);
   teamTimer = setInterval(pullTeam, 8000);
+  setTimeout(pullTeam, 600);
 
   // 다음 질문 열기
   report._next = (fromIndex) => {
     const q = QUESTIONS[fromIndex];
     const miss = missingRequired(q, report.answers[q.id]);
     const sec = sections[fromIndex];
-    if (miss.length) toast('빈 칸이 있어도 괜찮아요. 나중에 모둠원과 함께 채워요.');
+    if (miss.length && fromIndex === QUESTIONS.length - 1) {
+      // 마지막 항목은 비어 있는 칸을 정확히 알려 주고 그 자리에 머묾
+      sec.showMissing(miss);
+      toast(`아직 비어 있는 칸: ${miss.join(', ')}`);
+      return;
+    }
+    if (miss.length) toast(`빈 칸(${miss.join(', ')})은 나중에 모둠원과 함께 채워도 돼요.`);
     sec.showMissing([]);
     sec.setOpen(false);
     if (fromIndex + 1 < sections.length) {
@@ -1539,17 +1924,21 @@ function renderQuestion(index) {
     <article class="q" id="q-${q.id}" data-index="${index}">
       <button class="q-summary" type="button" aria-expanded="false">
         <span class="q-num">${index + 1}</span>
+        <span class="q-ic">${icon(q.id)}</span>
         <span class="q-sum-body">
           <span class="q-sum-title">${esc(q.title)}</span>
           <span class="q-sum-text"></span>
           <span class="q-sum-by"></span>
+          <span class="q-live" hidden></span>
         </span>
         <span class="q-edit">고치기</span>
       </button>
       <div class="q-body">
         <header class="q-head">
           <span class="q-num">${index + 1}</span>
+          <span class="q-ic">${icon(q.id)}</span>
           <h2>${esc(q.title)}</h2>
+          <span class="q-live" hidden></span>
           <span class="q-by"></span>
         </header>
         ${q.lead ? `<p class="q-lead">${q.lead}</p>` : ''}
@@ -2217,8 +2606,11 @@ function viewBoard() {
   const el = h(`
     <section class="board">
       <div class="board-head">
-        <div>
-          <p class="eyebrow">모둠 보고서 대시보드${CLASS ? ` · ${esc(CLASS)}` : ''}</p>
+        <div class="board-mark">${icon('result')}</div>
+        <div class="board-titles">
+          <p class="eyebrow board-class">모둠 보고서 대시보드 · ${SCHOOL}
+            <select class="board-class-select" aria-label="반 고르기">${classOptions(CLASS, true)}</select>
+          </p>
           <h1>연소 과정에서 산소와 이산화탄소는 어떻게 변할까?</h1>
         </div>
         <div class="board-tools">
@@ -2226,17 +2618,20 @@ function viewBoard() {
         </div>
       </div>
       <div class="cards" aria-live="polite"></div>
+      <div class="board-foot"><button class="btn btn-ghost btn-sm" type="button" data-teacher>선생님 메뉴</button></div>
     </section>`);
   $app.append(el);
   const cards = el.querySelector('.cards');
   const live = el.querySelector('[data-live]');
+  el.querySelector('.board-class-select').addEventListener('change', (e) => { setClass(e.target.value); route(); });
+  el.querySelector('[data-teacher]').addEventListener('click', teacherMenu);
 
   const paint = (list, fromCache) => {
     boardData = list.sort((x, y) => (x.groupSort ?? 999) - (y.groupSort ?? 999) || String(x.groupName).localeCompare(String(y.groupName), 'ko'));
     live.textContent = '';
     live.classList.remove('off');
     if (!boardData.length) {
-      cards.innerHTML = `<div class="empty card"><p>아직 올라온 보고서가 없어요.</p><p class="muted">모둠에서 ‘보고서 작성 완료!’를 누르면 여기에 카드가 생겨요.</p></div>`;
+      cards.innerHTML = `<div class="empty card"><svg class="empty-art" viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="8" width="108" height="64" rx="10" fill="#fff" stroke="#d6deeb" stroke-width="2"/><path d="M20 20v40h84" fill="none" stroke="#8a97ad" stroke-width="2"/><path d="M22 26c14 2 22 8 32 14s20 10 46 12" fill="none" stroke="#2a6fdb" stroke-width="3" stroke-linecap="round"/><path d="M22 56c12-1 22-6 32-14s22-16 46-18" fill="none" stroke="#d9821b" stroke-width="3" stroke-linecap="round"/></svg><p>아직 올라온 보고서가 없어요.</p><p class="muted">모둠에서 ‘보고서 작성 완료!’를 누르면 여기에 카드가 생겨요.</p></div>`;
       return;
     }
     cards.innerHTML = boardData.map((r) => `
@@ -2271,10 +2666,12 @@ function openReport(id) {
       <button class="btn btn-ghost" data-big>발표하기 (슬라이드)</button>
       <button class="btn btn-ghost" data-print>인쇄 · PDF로 저장</button>
       <button class="btn btn-primary" data-edit>이 보고서 수정하기</button>
+      <button class="btn btn-ghost" data-rename>모둠 이름 바꾸기</button>
       <button class="btn btn-danger" data-del>삭제</button>
     </div>`);
   $modal.dataset.reportId = id;
   $modalBody.querySelector('.doc')?.after(h(teacherView(r)));
+  $modalBody.querySelector('[data-rename]').addEventListener('click', () => renameGroupDialog(r));
   $modalBody.querySelector('[data-del]').addEventListener('click', () => askDelete(`‘${r.groupName}’ 보고서를 삭제할까요?`, [r.id]));
   $modalBody.querySelector('[data-edit]').addEventListener('click', () => startEditing(r.id));
   $modalBody.querySelector('[data-print]').addEventListener('click', () => window.print());
@@ -2282,6 +2679,96 @@ function openReport(id) {
 }
 
 // ── 보고서 삭제 (선생님 비밀번호) ─────────────────────
+// ── 선생님 메뉴: 반 옮기기 / 모둠 이름 바꾸기 (비밀번호) ──
+function teacherMenu() {
+  openModal(`
+    <h2 id="modal-title">선생님 메뉴</h2>
+    <p>지금 보고 있는 <b>${esc(classLabel(CLASS))}</b>의 보고서를 모두 다른 반으로 옮겨요. 반 이름을 잘못 골랐을 때 쓰세요.</p>
+    <form class="tm-form" novalidate>
+      <label class="tm-row"><span>옮길 반</span>
+        <span class="tm-class">${SCHOOL} <select class="input tm-target">${classOptions('', false)}</select></span>
+      </label>
+      <label class="tm-row"><span>비밀번호</span>
+        <input class="input tm-pw" type="password" inputmode="numeric" autocomplete="off" />
+      </label>
+      <p class="form-error" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close>닫기</button>
+        <button class="btn btn-primary" type="submit">보고서 모두 옮기기</button>
+      </div>
+    </form>`);
+  const form = $modalBody.querySelector('form');
+  const err = form.querySelector('.form-error');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const to = form.querySelector('.tm-target').value;
+    const pw = form.querySelector('.tm-pw').value.trim();
+    const say = (t) => { err.textContent = t; err.hidden = false; };
+    if (!to) return say('옮길 반을 골라 주세요.');
+    if (to === CLASS) return say('지금 보고 있는 반과 같아요.');
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      const { moved } = await store.renameClass(CLASS, to, pw);
+      closeModal(true);
+      setClass(to);
+      toast(`${classLabel(to)}(으)로 ${moved}개를 옮겼어요.`);
+      route();
+    } catch (ex) {
+      btn.disabled = false;
+      if (ex.code === 'password') say('비밀번호가 맞지 않아요.');
+      else if (ex.code === 'exists') say('옮길 반에 같은 이름의 모둠이 이미 있어요. 먼저 모둠 이름을 바꿔 주세요.');
+      else say('옮기지 못했어요. 인터넷 연결을 확인해 주세요.');
+    }
+  });
+}
+
+function renameGroupDialog(r) {
+  const fromKey = groupKeyOf(r.group ?? r.groupName);
+  openModal(`
+    <h2 id="modal-title">모둠 이름 바꾸기</h2>
+    <p><b>${esc(r.groupName)}</b>의 이름을 바꿔요. 보고서 내용과 작성자 기록은 그대로 남아요.</p>
+    <form class="tm-form" novalidate>
+      <label class="tm-row"><span>새 이름</span>
+        <span class="tm-class"><input class="input tm-name" maxlength="10" autocomplete="off" value="${esc(fromKey)}" /> 모둠</span>
+      </label>
+      <label class="tm-row"><span>비밀번호</span>
+        <input class="input tm-pw" type="password" inputmode="numeric" autocomplete="off" />
+      </label>
+      <p class="form-error" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close>닫기</button>
+        <button class="btn btn-primary" type="submit">이름 바꾸기</button>
+      </div>
+    </form>`);
+  const form = $modalBody.querySelector('form');
+  const err = form.querySelector('.form-error');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const to = groupKeyOf(form.querySelector('.tm-name').value);
+    const pw = form.querySelector('.tm-pw').value.trim();
+    const say = (t) => { err.textContent = t; err.hidden = false; };
+    if (!to) return say('새 모둠 이름을 써 주세요.');
+    if (to === fromKey) return say('지금 이름과 같아요.');
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      const res = await store.renameGroup(fromKey, to, pw);
+      if (lsGet(LS.current) === r.id) lsSet(LS.current, res.id);
+      const me = getMe();
+      if (me && groupKeyOf(me.g) === fromKey) setMe({ ...me, g: to });
+      closeModal(true);
+      toast(`${groupLabel(to)}(으)로 바꿨어요.`);
+      route();
+    } catch (ex) {
+      btn.disabled = false;
+      if (ex.code === 'password') say('비밀번호가 맞지 않아요.');
+      else if (ex.code === 'exists') say(`${groupLabel(to)}이(가) 이미 있어요. 다른 이름을 써 주세요.`);
+      else say('바꾸지 못했어요. 인터넷 연결을 확인해 주세요.');
+    }
+  });
+}
+
 function askDelete(message, ids) {
   openModal(`
     <h2 id="modal-title">${esc(message)}</h2>
@@ -2506,12 +2993,21 @@ $modal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 // ── 시작 ──────────────────────────────────────────────
+function paintClass() {
+  const cl = document.getElementById('class-label');
+  cl.textContent = classLabel(CLASS);
+  cl.hidden = !CLASS;
+}
+function setClass(code) {
+  CLASS = String(code || '').slice(0, 40);
+  lsSet('cr.class', CLASS || null);
+  store = createGroupStore(CLASS);
+  report = null;
+  paintClass();
+}
+
 function boot() {
-  if (CLASS) {
-    const cl = document.getElementById('class-label');
-    cl.textContent = CLASS;
-    cl.hidden = false;
-  }
+  paintClass();
   paintMe();
   store = createGroupStore(CLASS);
   route();
