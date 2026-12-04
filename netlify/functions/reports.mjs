@@ -28,7 +28,11 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const reportsStore = () => getStore({ name: 'reports', consistency: 'strong' });
 const imagesStore = () => getStore({ name: 'graphs', consistency: 'strong' });
 
-const classKey = (c) => encodeURIComponent(String(c || '').slice(0, 40) || '_');
+// 저장 키에는 영문·숫자·- 만 쓰고, 한글 등은 _코드_ 로 바꿈 (예: '신길초6-8' → '_c2e0__ae38__cd08_6-8')
+// ※ % 가 들어간 키는 저장은 되지만 목록에서 찾지 못하는 문제가 있었음
+const enc = (s) => Array.from(String(s ?? '')).map((ch) => (/[A-Za-z0-9-]/.test(ch) ? ch : `_${ch.codePointAt(0).toString(16)}_`)).join('');
+const dec = (s) => String(s ?? '').replace(/_([0-9a-f]{1,6})_/g, (_, h) => String.fromCodePoint(parseInt(h, 16)));
+const classKey = (c) => enc(String(c || '').slice(0, 40)) || '_';
 const validId = (id) => typeof id === 'string' && /^[a-z0-9]{6,40}$/i.test(id);
 // 모둠: 숫자(3)나 이름(사랑) 모두 가능, 10자까지
 function groupKey(v) {
@@ -37,7 +41,7 @@ function groupKey(v) {
   return s;
 }
 const validGroup = (g) => typeof g === 'string' && g.length >= 1 && g.length <= 10 && !/[\/]/.test(g);
-const gp = (cls, g) => `G/${cls}/${encodeURIComponent(g)}/`;
+const gp = (cls, g) => `G/${cls}/${enc(g)}/`;
 
 function imageKeys(answers) {
   const res = answers?.result || {};
@@ -54,10 +58,12 @@ async function assemble(store, cls, g, keys) {
   const sectionsAt = {};
   let meta = null;
   let chat = [];
+  let presence = {};
   await Promise.all(list.map(async (key) => {
     const rest = key.slice(prefix.length);
     if (rest === 'meta') meta = await store.get(key, { type: 'json' });
     else if (rest === 'chat') chat = (await store.get(key, { type: 'json' })) || [];
+    else if (rest === 'presence') presence = (await store.get(key, { type: 'json' })) || {};
     else if (rest.startsWith('s/')) {
       const q = rest.slice(2);
       const sec = await store.get(key, { type: 'json' });
@@ -65,12 +71,16 @@ async function assemble(store, cls, g, keys) {
     }
   }));
   if (!meta && !Object.keys(answers).length) return null;
+  // 지금 어떤 항목을 누가 쓰고 있는지 (45초 안에 신호가 온 것만, 몇 초 전인지 함께)
+  const now = Date.now();
+  const writing = {};
+  for (const [q, p] of Object.entries(presence)) if (p && now - p.t < 45000) writing[q] = { by: p.by, ago: now - p.t };
   answers.concl = { ...(answers.concl || {}), chat };
   const updatedAt = Math.max(0, ...Object.values(sectionsAt), ...chat.map((m) => m.t || 0));
   return {
     id: `g${encodeURIComponent(g)}`,
     group: g,
-    classCode: decodeURIComponent(cls === '_' ? '' : cls),
+    classCode: cls === '_' ? '' : dec(cls),
     groupName: `${g}모둠`,
     groupSort: /^\d+$/.test(g) ? Number(g) : 999,
     topic: String(answers.topic?.title || answers.topic?.text || '').slice(0, 120),
@@ -79,6 +89,7 @@ async function assemble(store, cls, g, keys) {
     submittedAt: meta?.submittedAt || null,
     answers,
     sectionsAt,
+    writing,
     updatedAt,
   };
 }
@@ -93,6 +104,10 @@ export default async (req) => {
       const id = url.searchParams.get('id');
       const group = url.searchParams.has('group') ? groupKey(url.searchParams.get('group')) : null;
 
+      if (url.searchParams.has('debugKeys')) {
+        const { blobs } = await store.list({ prefix: 'G/' });
+        return json({ ok: true, count: blobs.length, keys: blobs.map((b) => b.key).slice(-300) });
+      }
       if (group !== null) {
         if (!validGroup(group)) return json({ ok: false, error: 'bad group' }, 400);
         return json({ ok: true, report: await assemble(store, cls, group) });
@@ -110,7 +125,7 @@ export default async (req) => {
       const byGroup = new Map();
       for (const b of groupKeys.blobs) {
         let g;
-        try { g = decodeURIComponent(b.key.split('/')[2]); } catch { continue; }
+        try { g = dec(b.key.split('/')[2]); } catch { continue; }
         if (!validGroup(g)) continue;
         if (!byGroup.has(g)) byGroup.set(g, []);
         byGroup.get(g).push(b.key);
@@ -164,6 +179,18 @@ export default async (req) => {
       return json({ ok: true, chat: trimmed });
     }
 
+    if (body.action === 'presence') {
+      if (!validGroup(g) || !QIDS.includes(body.qid)) return json({ ok: false, error: 'bad' }, 400);
+      const key = `${gp(cls, g)}presence`;
+      const now = Date.now();
+      const cur = (await store.get(key, { type: 'json' })) || {};
+      for (const q of Object.keys(cur)) if (now - (cur[q]?.t || 0) > 60000) delete cur[q];
+      const b = body.by && typeof body.by === 'object' ? { g: String(body.by.g ?? '').slice(0, 10), no: Number(body.by.no) || 0, name: String(body.by.name || '').slice(0, 10) } : null;
+      if (b) cur[body.qid] = { by: b, t: now };
+      await store.setJSON(key, cur);
+      return json({ ok: true });
+    }
+
     if (body.action === 'submit') {
       if (!validGroup(g)) return json({ ok: false, error: 'bad group' }, 400);
       const key = `${gp(cls, g)}meta`;
@@ -181,6 +208,52 @@ export default async (req) => {
       const ab = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length);
       await imagesStore().set(key, ab, { metadata: { type: `image/${m[1]}` } });
       return json({ ok: true, key });
+    }
+
+    // ── 선생님 기능(비밀번호): 반 옮기기, 모둠 이름 바꾸기 ──
+    if (body.action === 'renameClass' || body.action === 'renameGroup') {
+      if (String(body.password || '') !== PASSWORD()) return json({ ok: false, error: 'password' }, 403);
+      const copyPrefix = async (fromPrefix, toPrefix, patch) => {
+        const { blobs } = await store.list({ prefix: fromPrefix });
+        for (const b of blobs) {
+          const v = await store.get(b.key, { type: 'json' });
+          const nv = patch ? patch(b.key.slice(fromPrefix.length), v) : v;
+          await store.setJSON(toPrefix + b.key.slice(fromPrefix.length), nv);
+        }
+        await Promise.all(blobs.map((b) => store.delete(b.key)));
+        return blobs.length;
+      };
+      if (body.action === 'renameClass') {
+        const from = classKey(body.from);
+        const to = classKey(body.to);
+        if (from === to) return json({ ok: true, moved: 0 });
+        const toCode = String(body.to || '').slice(0, 40);
+        // 옮길 반에 이미 같은 모둠이 있으면 덮어쓰지 않도록 막음
+        const [src, dst] = await Promise.all([store.list({ prefix: `G/${from}/` }), store.list({ prefix: `G/${to}/` })]);
+        const groupsOf = (list) => new Set(list.blobs.map((b) => b.key.split('/')[2]));
+        const clash = [...groupsOf(src)].filter((g) => groupsOf(dst).has(g));
+        if (clash.length) return json({ ok: false, error: 'exists', groups: clash.map((g) => `${dec(g)}모둠`) }, 409);
+        await copyPrefix(`G/${from}/`, `G/${to}/`);
+        let moved = groupsOf(src).size; // 옮긴 모둠 보고서 수
+        // 예전 방식 보고서도 함께 옮김
+        const legacy = await store.list({ prefix: `${from}/` });
+        for (const b of legacy.blobs.filter((x) => x.key.split('/').length === 2)) {
+          const v = await store.get(b.key, { type: 'json' });
+          if (v) await store.setJSON(`${to}/${b.key.split('/')[1]}`, { ...v, classCode: toCode });
+          await store.delete(b.key);
+          moved++;
+        }
+        return json({ ok: true, moved });
+      }
+      const cls = classKey(body.classCode);
+      const from = groupKey(body.from);
+      const to = groupKey(body.to);
+      if (!validGroup(from) || !validGroup(to)) return json({ ok: false, error: 'bad group' }, 400);
+      if (from === to) return json({ ok: true });
+      const exists = await store.list({ prefix: gp(cls, to) });
+      if (exists.blobs.length) return json({ ok: false, error: 'exists', groups: [`${to}모둠`] }, 409);
+      await copyPrefix(gp(cls, from), gp(cls, to), (rest, v) => (rest === 's/group' && v?.value ? { ...v, value: { ...v.value, name: `${to}모둠` } } : v));
+      return json({ ok: true, id: `g${encodeURIComponent(to)}` });
     }
 
     if (body.action === 'delete') {
